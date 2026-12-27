@@ -1566,7 +1566,7 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
   const GHOST = `background:transparent;color:var(--t);border:1px solid var(--l2);${PILL}`;
   const CARD = "background:var(--s);border:1px solid var(--l);border-radius:22px";
   const KPI = (label, value, accent) => `<div style="background:var(--r);border-radius:14px;padding:14px"><div style="font:500 12px/1.3 ${B};color:var(--m)">${label}</div><div style="font:600 26px/1.2 ${B};${accent ? "color:var(--a)" : ""}">${value}</div></div>`;
-  const bars = [46, 58, 52, 70, 64, 88].map((h, i) => `<div style="flex:1;height:${h}%;background:${i === 5 ? "var(--a)" : "var(--bar)"};border-radius:8px 8px 0 0"></div>`).join("");
+  const bars = [46, 58, 52, 70, 64, 88].map((h, i) => `<div data-bar="" style="--i:${i};flex:1;height:${h}%;background:${i === 5 ? "var(--a)" : "var(--bar)"};border-radius:8px 8px 0 0"></div>`).join("");
   const BADGES = ["CIMA practising certificate", "Xero certified advisor", "ICO registered ZC197639", "Professional indemnity insured", "AML supervised by CIMA"];
   const strip = hidden => `<div${hidden ? ` aria-hidden="true"` : ""} style="display:flex">${BADGES.map(b => `<span style="font:600 14px/1 ${B};letter-spacing:.1em;text-transform:uppercase;color:var(--m);padding:0 28px;white-space:nowrap">${b} <span aria-hidden="true" style="color:var(--a);padding-left:52px">/</span></span>`).join("")}</div>`;
   const TH = `text-align:left;vertical-align:bottom;font:600 14px/1.35 ${B}`;
@@ -1577,7 +1577,7 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
     ["Only hearing from them at year end", "A pre-year-end tax review, and a call when something changes"],
     ["Numbers filed, never explained", "A walkthrough before anything is filed"]
   ].map(([had, get], i, all) => { const line = i === all.length - 1 ? "border-bottom:0" : "border-bottom:1px solid var(--l)";
-    return `<tr><td style="vertical-align:top;padding:18px 16px 18px 0;${line};font:400 16px/1.5 ${B};color:var(--m)">${had}</td><td style="vertical-align:top;padding:18px 0;${line};font:600 clamp(16.5px,1.6vw,20px)/1.4 ${B};color:var(--t)">${get}</td></tr>`; }).join("\n          ");
+    return `<tr><td style="vertical-align:top;padding:18px 16px 18px 0;${line};font:400 16px/1.5 ${B};color:var(--m)"><span data-strike="">${had}</span></td><td style="vertical-align:top;padding:18px 0;${line};font:600 clamp(16.5px,1.6vw,20px)/1.4 ${B};color:var(--t)"><span data-rv="side" style="display:inline-block">${get}</span></td></tr>`; }).join("\n          ");
   const LABEL = `font:600 13px/1.3 ${B};color:var(--a);margin-bottom:4px`;
   const PARA = `margin:0;font:400 16px/1.6 ${B};color:var(--t2);text-wrap:pretty`;
   const CASES = [
@@ -1590,7 +1590,7 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
       ["What we did", "Worked through the records for all three, made the corrections, and prepared and filed the financial statements and CT600 returns for each."],
       ["The result", "All three companies filed correctly, with support the directors could rely on through a high-pressure few weeks."]],
       quote: "We are very grateful for your prompt, patient and thorough support throughout the process.", by: "Director, group of three companies" }
-  ].map(c => `<article data-rv="" data-lift="" style="${CARD};padding:clamp(24px,2.8vw,36px);display:flex;flex-direction:column;gap:18px">
+  ].map(c => `<article data-lift="" style="${CARD};padding:clamp(24px,2.8vw,36px);display:flex;flex-direction:column;gap:18px">
         <h3 style="margin:0;font:600 27px/1.15 ${H};letter-spacing:-.01em">${c.title}</h3>
         ${c.lines.map(([l, t]) => `<div><div style="${LABEL}">${l}</div><p style="${PARA}">${t}</p></div>`).join("\n        ")}
         ${c.quote ? `<blockquote style="margin:auto 0 0;padding-top:18px;border-top:1px solid var(--l);font:500 19px/1.5 ${B};color:var(--t)">"${c.quote}"<span style="display:block;margin-top:8px;font:400 14.5px/1.4 ${B};color:var(--m)">${c.by}</span></blockquote>` : ""}
@@ -1600,13 +1600,13 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
   const home = `
 <div data-home="" style="background:var(--g);color:var(--t);font-family:${B}">
 
-  <div data-dk="" style="position:relative">
-    <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><div style="position:absolute;right:2%;top:14%;width:min(680px,88%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a) 20%,transparent),transparent 62%)"></div></div>
+  <div data-dk="" data-band="" data-glow="" style="position:relative">
+    <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)"><div data-aurora="1"></div><div data-aurora="2"></div><div data-aurora="3"></div></div>
     <div style="position:relative;padding:clamp(56px,8vw,104px) ${PAD} clamp(48px,6vw,80px)">
-      <p style="margin:0 0 24px;font:600 15px/1.35 ${B};color:var(--a);display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:var(--a);flex:none;animation:bc-pulse 2.4s ease-in-out infinite"></span>Chartered Management Accountant in Fleet, Hampshire</p>
+      <p data-in="" style="margin:0 0 24px;font:600 15px/1.35 ${B};color:var(--a);display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:var(--a);flex:none;animation:bc-pulse 2.4s ease-in-out infinite"></span>Chartered Management Accountant in Fleet, Hampshire</p>
       <h1 style="margin:0;font:500 clamp(44px,8.2vw,104px)/1 ${H};letter-spacing:-.02em;text-wrap:balance">Accounts and tax for <span style="${EM}">limited companies.</span></h1>
       <div style="margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
-        <div style="display:flex;flex-direction:column;gap:28px">
+        <div data-in="" style="--d:.45s;display:flex;flex-direction:column;gap:28px">
           <p style="${LEAD};max-width:30em">Year-end accounts, corporation tax, VAT and payroll, for a fixed monthly fee.</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
             <a data-nav="" data-btn="" href="/contact/" sc-camel-on-click="{{ goContact }}" style="${SOLID}">Book a free call</a>
@@ -1614,7 +1614,7 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
           </div>
           <a data-nav="" href="/advisory/" sc-camel-on-click="{{ goAdvisory }}" style="align-self:flex-start;text-align:left;font:400 15px/1.5 ${B};color:var(--m);text-decoration:underline;text-underline-offset:4px">Buying, selling or valuing a business? Advisory →</a>
         </div>
-        <div aria-hidden="true" style="background:var(--s);border:1px solid var(--l);border-radius:22px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:22px;animation:bc-drift 7s ease-in-out infinite">
+        <div aria-hidden="true" data-in="" style="--d:.6s;perspective:1100px"><div data-float=""><div data-tilt="" style="background:var(--s);border:1px solid var(--l);border-radius:22px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:22px">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
             <div><div style="font:500 13px/1.3 ${B};color:var(--m)">Monthly management pack</div><div style="font:500 27px/1.15 ${H}">November, at a glance</div></div>
             <span style="font:500 12px/1 ${B};color:var(--t2);border:1px solid var(--l2);border-radius:999px;padding:8px 12px;white-space:nowrap">Sample figures</span>
@@ -1627,7 +1627,7 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
             <div style="flex:1 1 200px;background:var(--r);border-radius:14px;padding:14px 16px;font:500 14px/1.45 ${B};color:var(--t2)"><span style="color:var(--a);font-weight:600">VAT return filed.</span> Nothing more to do this quarter.</div>
             <div style="flex:1 1 200px;background:var(--r);border-radius:14px;padding:14px 16px;font:500 14px/1.45 ${B};color:var(--t2)"><span style="color:var(--t);font-weight:600">Next deadline: 31 January.</span> Already in hand.</div>
           </div>
-        </div>
+        </div></div></div>
       </div>
     </div>
     <div aria-label="Accreditations" style="position:relative;border-top:1px solid var(--l);overflow:hidden;padding:22px 0;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)">
@@ -1674,8 +1674,8 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
     </div>
   </div>
 
-  <div data-dk="">
-    <div style="padding:clamp(64px,8vw,120px) ${PAD};display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(36px,5vw,72px);align-items:start">
+  <div data-dk="" data-band="" data-glow="" style="position:relative">
+    <div style="position:relative;padding:clamp(64px,8vw,120px) ${PAD};display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(36px,5vw,72px);align-items:start">
       <div data-rv="" style="display:flex;flex-direction:column;gap:22px">
         <h2 style="${H2}">Everything a limited company needs, for <span style="${EM}">one monthly fee.</span></h2>
         <p style="${LEAD};max-width:30em">Pick what fits now and change it as the business grows. Every price is published.</p>
@@ -1687,14 +1687,14 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
           <div style="font:600 24px/1 ${B};white-space:nowrap">{{ hbCore }}</div>
         </div>
         <sc-for list="{{ hbItems }}" as="x" hint-placeholder-count="4">
-          <button type="button" data-lift="" aria-pressed="{{ x.on }}" sc-camel-on-click="{{ x.toggle }}" style="display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;cursor:pointer;background:{{ x.bg }};border:1px solid {{ x.line }};border-radius:16px;padding:18px 20px;color:var(--t);min-height:44px">
+          <button type="button" data-opt="" aria-pressed="{{ x.on }}" sc-camel-on-click="{{ x.toggle }}" style="display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;cursor:pointer;background:{{ x.bg }};border:1px solid {{ x.line }};border-radius:16px;padding:18px 20px;color:var(--t);min-height:44px">
             <span><span style="display:block;font:600 18px/1.3 ${B}">{{ x.label }}</span><span style="display:block;font:400 14px/1.4 ${B};color:var(--m)">{{ x.note }}</span></span>
             <span style="font:600 14px/1 ${B};color:{{ x.ink }};border:1px solid {{ x.ink }};border-radius:999px;padding:9px 14px;white-space:nowrap">{{ x.mark }}</span>
           </button>
         </sc-for>
         <div aria-live="polite" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:14px 4px 4px">
           <div style="font:500 15px/1.4 ${B};color:var(--m)">Your fixed monthly fee<br>{{ hbNote }}</div>
-          <div style="font:600 clamp(52px,5.6vw,72px)/1 ${B};color:var(--a)">{{ hbTotal }}</div>
+          <div data-count="£" style="--bc-n:{{ hbTotalN }};font:600 clamp(52px,5.6vw,72px)/1 ${B};color:var(--a)"><span>{{ hbTotal }}</span></div>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap">
           <a data-nav="" data-btn="" href="/contact/" sc-camel-on-click="{{ goContact }}" style="${SOLID};flex:1 1 180px;text-align:center;font-size:16px;padding:18px 24px">Book a free call</a>
@@ -1709,7 +1709,7 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
       <h2 style="${H2}">What that looks like <span style="${EM}">in practice.</span></h2>
       ${ratedChip}
     </div>
-    <div style="margin-top:clamp(32px,4vw,52px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px">
+    <div data-stagger="" style="margin-top:clamp(32px,4vw,52px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px">
       ${CASES}
     </div>
     <div data-rv="" style="margin-top:24px;background:var(--r);border-radius:22px;padding:clamp(24px,2.8vw,36px);display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between">
@@ -1735,7 +1735,7 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
         <div style="${CARD};border-radius:18px;padding:4px 22px">
           <button type="button" aria-expanded="{{ f.open }}" sc-camel-on-click="{{ f.toggle }}" style="width:100%;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:transparent;border:0;padding:14px 0;text-align:left;cursor:pointer;color:var(--t);font:600 18px/1.35 ${B}">{{ f.q }}<span aria-hidden="true" style="font:500 24px/1 ${B};color:var(--a)">{{ f.sign }}</span></button>
           <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
-            <p style="margin:0;padding:0 0 20px;font:400 16px/1.65 ${B};color:var(--t2);text-wrap:pretty">{{ f.a }}</p>
+            <p data-in="" style="--bc-dur:.4s;margin:0;padding:0 0 20px;font:400 16px/1.65 ${B};color:var(--t2);text-wrap:pretty">{{ f.a }}</p>
           </sc-if>
         </div>
       </sc-for>
@@ -1755,7 +1755,7 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
     const LIGHT = `text-decoration:none;font:600 17px/1 ${B};padding:20px 30px;border-radius:999px;white-space:nowrap`;
     markup = markup.slice(0, markup.indexOf(">", a) + 1) + `
 <div style="padding:0 clamp(8px,2vw,24px) clamp(24px,3vw,40px)">
-  <div data-rv="" style="box-sizing:border-box;background:#1f3d34;color:#FCFCFA;border-radius:32px;padding:clamp(44px,6vw,88px) clamp(24px,5vw,64px);display:flex;flex-direction:column;gap:26px;align-items:flex-start">
+  <div data-rv="scale" data-glow="" style="position:relative;overflow:hidden;box-sizing:border-box;background:#1f3d34;color:#FCFCFA;border-radius:32px;padding:clamp(44px,6vw,88px) clamp(24px,5vw,64px);display:flex;flex-direction:column;gap:26px;align-items:flex-start">
     <h2 style="margin:0;font:500 clamp(38px,5.6vw,76px)/1.04 ${H};letter-spacing:-.015em;text-wrap:balance;max-width:13em">Ready for an accountant who keeps in touch?</h2>
     <p style="margin:0;font:400 clamp(17px,1.5vw,20px)/1.55 ${B};color:#D5E0DA;max-width:34em">A free 20-minute call. No obligation, no pitch, and a fixed fee in writing if you'd like to go ahead.</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
@@ -1772,7 +1772,7 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
   markup = replaceOnce(markup, `@media (max-width:640px){ [data-steps3]{grid-template-columns:1fr !important} }`,
     `@media (max-width:640px){ [data-steps3]{grid-template-columns:1fr !important} }
 [data-home]{--g:#FCFCFA;--s:#FFFFFF;--r:#F3F6F4;--t:#1b1f1c;--t2:#454B47;--m:#5E6661;--l:#E3E8E5;--l2:#B9C6BF;--a:#1f3d34;--oa:#FFFFFF;--bar:#CFE0D5}
-[data-dk]{--g:#1f3d34;--s:#17312A;--r:#254A3E;--t:#FCFCFA;--t2:#D5E0DA;--m:#A9BDB4;--l:rgba(255,255,255,.14);--l2:rgba(255,255,255,.36);--a:#CFE0D5;--oa:#142b24;--bar:#3A6354;background:var(--g);color:var(--t);box-shadow:0 0 0 100vmax var(--g);clip-path:inset(0 -100vmax)}
+[data-dk]{--g:#1f3d34;--s:#17312A;--r:#254A3E;--t:#FCFCFA;--t2:#D5E0DA;--m:#A9BDB4;--l:rgba(255,255,255,.14);--l2:rgba(255,255,255,.36);--a:#CFE0D5;--oa:#142b24;--bar:#3A6354;background:var(--g);color:var(--t)}
 [data-t]{border-collapse:separate;border-spacing:0}
 [data-lift]{transition:transform .25s ease,border-color .25s ease}
 [data-lift]:hover{transform:translateY(-6px);border-color:var(--a) !important}
@@ -1782,7 +1782,6 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
 @keyframes bc-drift{50%{transform:translateY(-10px)}}
 @keyframes bc-slide{to{transform:translateX(-50%)}}
 @keyframes bc-pulse{50%{opacity:.35}}
-@supports (animation-timeline:view()){ [data-rv]{animation:bc-rise linear both;animation-timeline:view();animation-range:entry 0% entry 38%} }
 @media (prefers-reduced-motion:reduce){ [data-home] *,[data-rv],[data-btn]{animation:none !important;transition:none !important} }`, "the home page styles");
 
   // The price builder's values: every price from the price list (payroll
@@ -1810,11 +1809,306 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
         return {
           hbCore: core == null ? "" : saMoney(core),
           hbItems: items,
-          hbTotal: saMoney(total),
+          hbTotal: saMoney(total), hbTotalN: total,
           hbNote: sel.pay ? "Payroll shown for one person" : "Add what you need"
         };
       })(),
       homeCorePrice: (() => {`, "the price builder values");
+}
+
+// ── 3f. Motion, on every page ────────────────────────────────────────────
+// One motion system for the whole site, all of it off for visitors who ask
+// for reduced motion:
+//   - headings come in word by word (the h1 as the page opens, h2s as they
+//     scroll into view), and every section rises in as it is reached;
+//   - a progress line under the top of the window follows the scroll;
+//   - the green bands have slow drifting light and a glow that follows the
+//     pointer; the sample pack tilts with the pointer and its bars grow;
+//   - totals count up and down, options pop when picked, buttons press.
+// Entrances that run on a clock are timed from the first paint (--bc-el, set
+// by the hand-over script in the page shell), so they don't replay when the
+// live page replaces the pre-rendered one. Scroll-linked effects need a
+// browser with scroll-driven animations; others show the page at rest.
+// The package builder page is redrawn here in the same style as the home
+// page, on the same values.
+{
+  const B = "var(--font-body)", H = "var(--font-heading)";
+  const PAD = "clamp(20px,4.6vw,48px)";
+
+  // The package builder: a hero band, the steps as cards down a line that
+  // fills as you scroll, and a summary that stays in view with a live total.
+  {
+    const start = markup.indexOf(`<sc-if value="{{ isPackage }}"`);
+    if (start === -1) fail("could not find the package builder page.");
+    const open = markup.indexOf(">", start) + 1;
+    let end = -1;
+    { const re = /<(\/?)sc-if\b[^>]*>/g; re.lastIndex = start; let d = 0;
+      for (let x; (x = re.exec(markup));) { if (!x[1]) d++; else if (!--d) { end = x.index; break; } } }
+    const old = markup.slice(open, end);
+    for (const need of [`list="{{ entityOpts }}"`, `list="{{ categories }}"`, `list="{{ lineItems }}"`, "{{ sendLabel }}", `list="{{ pkgFaq }}"`, "£{{ total }}"])
+      if (end === -1 || !old.includes(need)) fail(`the package builder page has changed shape (missing ${need}).`);
+    logic = replaceOnce(logic, `          mark: on ? "✓" : "",\n          bg: on ? "#1f3d34" : "var(--surface)",`, `          mark: on ? "✓" : "", on,\n          bg: on ? "#1f3d34" : "var(--surface)",`, "the business type options");
+    logic = replaceOnce(logic, `              mark: tOn ? "✓" : "",\n              select: () => this.pick(c.cat, t.tier_key)`, `              mark: tOn ? "✓" : "", on: tOn,\n              select: () => this.pick(c.cat, t.tier_key)`, "the service options");
+
+    const CARD = "background:var(--s);border:1px solid var(--l);border-radius:26px";
+    const STEP = `${CARD};padding:clamp(22px,2.8vw,36px);display:flex;flex-direction:column;gap:18px`;
+    const NUM = `font:600 14px/1 ${B};color:var(--a);border:1px solid var(--a);border-radius:999px;padding:8px 12px;flex:none`;
+    const H2 = `margin:0;font:500 clamp(25px,2.6vw,33px)/1.12 ${H};letter-spacing:-.01em`;
+    const NOTE = `margin:0;font:400 15.5px/1.6 ${B};color:var(--m);text-wrap:pretty`;
+    const head = (num, title) => `<div style="display:flex;align-items:center;gap:14px"><span style="${NUM}">${num}</span><h2 style="${H2}">${title}</h2></div>`;
+    const OPT = "text-align:left;cursor:pointer;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-height:44px";
+    const TICK = `<span data-tick="" aria-hidden="true" style="font:600 15px/1 ${B}">`;
+    const ROUND = `width:52px;height:52px;border-radius:50%;border:1px solid var(--l2);background:var(--s);color:var(--t);font:500 24px/1 ${B};cursor:pointer`;
+    const stepper = (dec, val, inc, unit) => `<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+              <button type="button" aria-label="Fewer" sc-camel-on-click="{{ ${dec} }}" style="${ROUND}">–</button>
+              <div data-count="" aria-live="polite" style="--bc-n:{{ ${val} }};min-width:1.4em;text-align:center;font:600 44px/1 ${B};color:var(--a)"><span>{{ ${val} }}</span></div>
+              <button type="button" aria-label="More" sc-camel-on-click="{{ ${inc} }}" style="${ROUND}">+</button>
+              <span style="font:400 15.5px/1.4 ${B};color:var(--m)">${unit}</span>
+            </div>`;
+    const FIELD = `width:100%;box-sizing:border-box;border:1px solid var(--border-input);border-radius:14px;background:var(--s);padding:15px 16px;font:400 16px/1.4 ${B};color:var(--t)`;
+    const LAB = `font:600 14.5px/1.3 ${B};color:var(--t)`;
+    const PILL = `text-decoration:none;font:600 17px/1 ${B};padding:20px 30px;border-radius:999px;white-space:nowrap;cursor:pointer`;
+
+    const page = `
+<div data-home="" style="background:var(--g);color:var(--t);font-family:${B}">
+  <div data-dk="" data-band="" data-glow="" style="position:relative">
+    <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)"><div data-aurora="1"></div><div data-aurora="3"></div></div>
+    <div style="position:relative;padding:clamp(48px,7vw,96px) ${PAD} clamp(44px,6vw,80px);display:flex;flex-direction:column;gap:22px">
+      <p data-in="" style="margin:0;font:600 15px/1.35 ${B};color:var(--a)">Build your package</p>
+      <h1 style="margin:0;font:500 clamp(40px,6.4vw,84px)/1.02 ${H};letter-spacing:-.02em;text-wrap:balance;max-width:13em">Your accounting package, priced in <span style="font-style:italic;color:var(--a)">sixty seconds.</span></h1>
+      <p data-in="" style="--d:.5s;margin:0;font:400 clamp(17px,1.5vw,20px)/1.6 ${B};color:var(--t2);max-width:38em;text-wrap:pretty">Tell us what applies to you and the price updates as you go. Fixed monthly fees, cancel with a month's notice, and no call required to find out what it costs.</p>
+    </div>
+  </div>
+
+  <div data-pk-mini="" aria-hidden="true" style="position:sticky;top:76px;z-index:20;margin:14px ${PAD} 0;background:#1f3d34;color:#FCFCFA;border-radius:999px;padding:12px 20px;align-items:center;justify-content:space-between;gap:12px;font:500 14.5px/1 ${B};box-shadow:0 10px 30px -12px rgba(20,43,36,.6)">
+    <span>Your package</span><span style="display:flex;align-items:baseline;gap:6px"><span data-count="£" style="--bc-n:{{ total }};font:600 22px/1 ${B}"><span>£{{ total }}</span></span><span style="opacity:.75">/ month</span></span>
+  </div>
+
+  <div data-pk-grid="" style="padding:clamp(40px,5vw,72px) ${PAD} clamp(56px,7vw,104px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,3.4vw,48px);align-items:start">
+    <div data-rail="" style="position:relative;display:flex;flex-direction:column;gap:22px;min-width:0">
+      <div data-rail-line="" aria-hidden="true" style="position:absolute;left:-22px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--l)"><div data-rail-fill="" style="width:100%;height:100%;border-radius:2px;background:var(--a);transform-origin:50% 0"></div></div>
+
+      <div data-rv="" style="${STEP}">
+        ${head("01", "What type of business are you?")}
+        <p style="${NOTE}">This shapes which services are relevant, so we only show you what actually applies.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px">
+          <sc-for list="{{ entityOpts }}" as="e" hint-placeholder-count="4">
+            <button type="button" data-opt="" aria-pressed="{{ e.on }}" sc-camel-on-click="{{ e.select }}" style="${OPT};background:{{ e.bg }};border:1px solid {{ e.border }};color:{{ e.ink }}">
+              <span style="display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 17px/1.3 ${B}">{{ e.label }}${TICK}{{ e.mark }}</span></span>
+              <span style="font:400 14.5px/1.5 ${B};color:{{ e.muted }}">{{ e.body }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div data-rv="" style="${STEP}">
+        ${head("02", "What do you need doing?")}
+        <p style="${NOTE}">{{ entityHint }}</p>
+        <p style="${NOTE};font-size:14.5px">{{ priceNote }}</p>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ categories }}" as="c" hint-placeholder-count="5">
+            <div style="border-top:1px solid var(--l);padding:22px 0;display:flex;flex-direction:column;gap:14px">
+              <div><div style="font:600 19px/1.3 ${B}">{{ c.label }}</div><div style="font:400 15px/1.55 ${B};color:var(--m)">{{ c.body }}</div></div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px">
+                <sc-for list="{{ c.tiers }}" as="t" hint-placeholder-count="3">
+                  <button type="button" data-opt="" aria-pressed="{{ t.on }}" sc-camel-on-click="{{ t.select }}" style="${OPT};background:{{ t.bg }};border:1px solid {{ t.border }};color:{{ t.ink }}">
+                    <span style="display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 16px/1.3 ${B}">{{ t.name }}${TICK}{{ t.mark }}</span></span>
+                    <span style="font:600 15px/1.3 ${B};color:{{ t.accent }}">{{ t.priceLabel }}</span>
+                    <sc-if value="{{ t.hasDesc }}" hint-placeholder-val="{{ false }}">
+                      <span style="font:400 13.5px/1.45 ${B};color:{{ t.muted }}">{{ t.desc }}</span>
+                    </sc-if>
+                  </button>
+                </sc-for>
+                <button type="button" data-opt="" sc-camel-on-click="{{ c.selectNone }}" style="${OPT};justify-content:center;background:{{ c.noneBg }};border:1px solid {{ c.noneBorder }};color:var(--t);font:600 15px/1.3 ${B}">Not needed</button>
+              </div>
+              <sc-if value="{{ c.hasIncludes }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:8px">
+                  <sc-for list="{{ c.includes }}" as="i" hint-placeholder-count="3">
+                    <span data-in="" style="font:500 13.5px/1.3 ${B};color:var(--a);background:var(--r);border-radius:999px;padding:8px 12px"><span aria-hidden="true">+ </span>{{ i.label }}</span>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ payrollOn }}" hint-placeholder-val="{{ false }}">
+        <div data-in="" style="${STEP}">
+          <div style="display:flex;align-items:center;gap:14px"><span style="${NUM}">{{ payrollStep }}</span><h2 style="${H2}">How many on the payroll?</h2></div>
+          <p style="${NOTE}">{{ payrollNote }}</p>
+          ${stepper("decEmp", "employees", "incEmp", "people paid each month")}
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ partnersOn }}" hint-placeholder-val="{{ false }}">
+        <div data-in="" style="${STEP}">
+          <div style="display:flex;align-items:center;gap:14px"><span style="${NUM}">{{ partnersStep }}</span><h2 style="${H2}">How many partners need a return?</h2></div>
+          <p style="${NOTE}">{{ partnersNote }}</p>
+          ${stepper("decPartners", "partners", "incPartners", "partners in the business")}
+        </div>
+      </sc-if>
+
+      <div id="pk-send" data-rv="" style="${STEP};scroll-margin-top:110px">
+        <div style="display:flex;align-items:center;gap:14px"><span style="${NUM}">{{ contactStep }}</span><h2 style="${H2}">Where shall we send the summary?</h2></div>
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div data-in="" role="status" style="background:var(--r);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+            <div style="font:600 27px/1.15 ${H}">Your package is ready{{ sentName }}.</div>
+            <p style="${NOTE};color:var(--t2)">A full breakdown is on its way to your inbox. Louis will confirm it within one working day, and if anything looks wrong, that's the conversation we'll have first.</p>
+            <button type="button" sc-camel-on-click="{{ reset }}" style="background:transparent;color:var(--t);border:1px solid var(--l2);${PILL};font-size:15.5px;padding:16px 24px">Build another</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+          <form sc-camel-on-submit="{{ submit }}" style="display:flex;flex-direction:column;gap:18px">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px">
+              <label style="display:flex;flex-direction:column;gap:8px"><span style="${LAB}">Your name</span>
+                <input value="{{ name }}" sc-camel-on-change="{{ setName }}" sc-camel-auto-complete="name" placeholder="Sam Jowett" style="${FIELD}"></label>
+              <label style="display:flex;flex-direction:column;gap:8px"><span style="${LAB}">Email</span>
+                <input type="email" required="{{ true }}" value="{{ email }}" sc-camel-on-change="{{ setEmail }}" sc-camel-auto-complete="email" placeholder="sam@example.co.uk" style="${FIELD}"></label>
+            </div>
+            <label style="display:flex;flex-direction:column;gap:8px"><span style="${LAB}">Anything else we should know? (optional)</span>
+              <textarea value="{{ note }}" sc-camel-on-change="{{ setNote }}" rows="3" placeholder="First year end coming up in March, currently on spreadsheets…" style="${FIELD};resize:vertical"></textarea></label>
+            <div><button type="submit" disabled="{{ sending }}" style="background:var(--a);color:var(--oa);border:1px solid var(--a);${PILL}">{{ sendLabel }}</button></div>
+            <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+              <p role="alert" style="margin:0;border-left:2px solid #8c4a3f;padding:2px 0 2px 14px;font:400 15px/1.6 ${B};color:#8c4a3f">{{ sendError }}</p>
+            </sc-if>
+          </form>
+        </sc-if>
+      </div>
+    </div>
+
+    <div data-pk-sum="" data-dk="" data-glow="" data-in="" style="--d:.35s;position:sticky;top:104px;border-radius:26px;overflow:hidden;padding:clamp(24px,2.8vw,34px);display:flex;flex-direction:column;gap:16px">
+      <div style="font:600 14px/1.3 ${B};color:var(--a)">Your package</div>
+      <div aria-live="polite" style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+        <span data-count="£" style="--bc-n:{{ total }};font:600 clamp(56px,6vw,84px)/1 ${B};letter-spacing:-.02em"><span>£{{ total }}</span></span>
+        <span style="font:500 17px/1 ${B};color:var(--m)">/ month</span>
+      </div>
+      <div style="height:1px;background:var(--l)"></div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="font:600 16px/1.3 ${B}">{{ entityLabel }}</div>
+        <sc-for list="{{ lineItems }}" as="l" hint-placeholder-count="2">
+          <div data-in="" style="display:flex;justify-content:space-between;gap:16px;font:400 15.5px/1.45 ${B};color:var(--t2)">
+            <span>{{ l.label }}</span>
+            <span style="white-space:nowrap;color:var(--t);font-weight:600">{{ l.value }}</span>
+          </div>
+        </sc-for>
+        <sc-if value="{{ empty }}" hint-placeholder-val="{{ true }}">
+          <p style="margin:6px 0 0;font:400 15px/1.6 ${B};color:var(--m)">Nothing selected yet, pick the services you need and the price appears here.</p>
+        </sc-if>
+      </div>
+      <a data-btn="" href="#pk-send" style="align-self:flex-start;background:var(--a);color:var(--oa);border:1px solid var(--a);${PILL};font-size:15.5px;padding:16px 24px">Send me this</a>
+      <p style="margin:0;font:400 13px/1.6 ${B};color:var(--m)">Fixed monthly pricing, billed by direct debit. No tie-in, cancel with a month's notice. Prices are all in.</p>
+    </div>
+  </div>
+
+  <div style="padding:0 ${PAD} clamp(64px,8vw,120px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(28px,5vw,64px);align-items:start">
+    <div>
+      <h2 style="margin:0;font:500 clamp(34px,4.8vw,62px)/1.06 ${H};letter-spacing:-.015em;text-wrap:balance">Questions, answered <span style="font-style:italic;color:var(--a)">plainly.</span></h2>
+      <p style="margin:16px 0 0;font:400 15.5px/1.6 ${B};color:var(--m)">Anything not here, just ask. We don't charge for questions.</p>
+    </div>
+    <div data-rv="" style="display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{ pkgFaq }}" as="f" hint-placeholder-count="2">
+        <div style="background:var(--s);border:1px solid var(--l);border-radius:18px;padding:4px 22px">
+          <button type="button" aria-expanded="{{ f.open }}" sc-camel-on-click="{{ f.toggle }}" style="width:100%;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:transparent;border:0;padding:14px 0;text-align:left;cursor:pointer;color:var(--t);font:600 18px/1.35 ${B}">{{ f.q }}<span aria-hidden="true" style="font:500 24px/1 ${B};color:var(--a)">{{ f.sign }}</span></button>
+          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+            <p data-in="" style="--bc-dur:.4s;margin:0;padding:0 0 20px;font:400 16px/1.65 ${B};color:var(--t2);text-wrap:pretty">{{ f.a }}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+`;
+    markup = markup.slice(0, open) + page + markup.slice(end);
+  }
+
+  // Every other page: each section rises in as it is reached.
+  {
+    const pages = [...markup.matchAll(/<sc-if value="\{\{ (is[A-Z]\w*) \}\}"[^>]*>\s*<div/g)].filter(m => !["isHome", "isPackage"].includes(m[1]));
+    const marks = [];
+    for (const m of pages) {
+      const from = m.index + m[0].length - 4;
+      const re = /<(\/?)(?:div|section)\b[^>]*>/g; re.lastIndex = from;
+      let depth = 0;
+      for (let x; (x = re.exec(markup));) {
+        if (x[1]) { if (!--depth) break; continue; }
+        if (depth === 1 && !/ data-(rv|in|home)=/.test(x[0])) marks.push(x.index + x[0].indexOf(" ") );
+        depth++;
+      }
+    }
+    if (marks.length < 20) fail(`expected to find the sections of every page, found ${marks.length}.`);
+    for (const at of [...new Set(marks)].sort((a, b) => b - a)) markup = markup.slice(0, at) + ` data-rv=""` + markup.slice(at);
+  }
+
+  // Headings, word by word. Ones filled in from data come in whole.
+  {
+    const words = inner => { let i = 0; return inner.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, text) => tag || text.replace(/[^\s]+/g, w => `<span data-w="${Math.min(i++, 15)}">${w}</span>`)); };
+    let split = 0;
+    markup = markup.replace(/<(h1|h2)((?:\s[^>]*)?)>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) => {
+      attrs = attrs.replace(/ data-rv="[^"]*"/, "");
+      if (inner.includes("{{")) return `<${tag}${attrs} ${tag === "h1" ? `data-in=""` : `data-rv=""`}>${inner}</${tag}>`;
+      split++;
+      return `<${tag}${attrs} ${tag === "h1" ? `data-wl=""` : `data-ws=""`}>${words(inner)}</${tag}>`;
+    });
+    if (split < 30) fail(`expected to animate the headings of every page, found ${split}.`);
+  }
+
+  // The styles. They follow the home page's rules, so they win where both set
+  // the same thing.
+  const nth = (sel, name, n) => Array.from({ length: n }, (_, i) => `${sel(i)}{${name}:${i}}`).join("");
+  markup = replaceOnce(markup, `@media (prefers-reduced-motion:reduce){ [data-home] *,[data-rv],[data-btn]{animation:none !important;transition:none !important} }`,
+    `@property --bc-n{syntax:"<integer>";inherits:false;initial-value:0}
+:root{--bc-el:0s}
+[data-band]{box-shadow:0 0 0 100vmax var(--g);clip-path:inset(0 -100vmax)}
+[data-in]{animation:bc-rise var(--bc-dur,.9s) cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0s) - var(--bc-el))}
+[data-w]{display:inline-block}
+${nth(i => `[data-w="${i}"]`, "--i", 16)}
+[data-wl] [data-w]{animation:bc-word .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.05s + var(--i,0)*70ms - var(--bc-el))}
+[data-bar]{transform-origin:50% 100%;animation:bc-bar 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.8s + var(--i,0)*90ms - var(--bc-el))}
+[data-float]{animation:bc-drift 7s ease-in-out infinite}
+[data-tilt]{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out;will-change:transform}
+[data-aurora]{position:absolute;aspect-ratio:1;border-radius:50%;filter:blur(72px)}
+[data-aurora="1"]{right:2%;top:4%;width:min(620px,80%);background:#3F7A66;opacity:.5;animation:bc-a1 17s ease-in-out infinite alternate}
+[data-aurora="2"]{left:-8%;bottom:-28%;width:min(520px,70%);background:#2C5A4B;opacity:.6;animation:bc-a2 21s ease-in-out infinite alternate}
+[data-aurora="3"]{right:30%;top:42%;width:min(340px,46%);background:#6FA892;opacity:.24;animation:bc-a3 13s ease-in-out infinite alternate}
+[data-glow]::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(440px circle at var(--gx,-999px) var(--gy,-999px),rgba(207,224,213,.14),transparent 70%)}
+[data-count]{counter-reset:bcn var(--bc-n);transition:--bc-n .7s cubic-bezier(.2,.7,.2,1)}
+[data-count]>span{position:absolute;opacity:0;pointer-events:none}
+[data-count]::after{content:counter(bcn);content:counter(bcn) / ""}
+[data-count="£"]::after{content:"£" counter(bcn);content:"£" counter(bcn) / ""}
+[data-opt]{transition:transform .2s ease,background-color .25s ease,border-color .25s ease,color .25s ease}
+[data-opt]:hover{transform:translateY(-3px)}
+[data-opt][aria-pressed="true"]{animation:bc-pop .45s cubic-bezier(.2,.7,.2,1)}
+[data-opt][aria-pressed="true"] [data-tick]{animation:bc-tick .45s cubic-bezier(.2,.7,.2,1) both}
+#dc-root a[data-nav],#dc-root button{transition:transform .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease,filter .2s ease}
+#dc-root a[data-nav]:active,#dc-root button:active{transform:scale(.97)}
+[data-bc-progress]{display:none;position:fixed;left:0;top:0;z-index:60;width:100%;height:3px;background:#44705c;transform-origin:0 50%;pointer-events:none}
+[data-pk-mini]{display:none}
+@media (max-width:900px){ [data-pk-grid]{grid-template-columns:minmax(0,1fr) !important} [data-pk-sum]{position:relative !important;top:auto !important} [data-pk-mini]{display:flex} [data-rail-line]{display:none} }
+@keyframes bc-word{from{opacity:0;transform:translateY(.5em) rotate(2.5deg);filter:blur(6px)}}
+@keyframes bc-bar{from{transform:scaleY(0)}}
+@keyframes bc-scale{from{opacity:0;transform:scale(.9)}}
+@keyframes bc-side{from{opacity:0;transform:translateX(40px)}}
+@keyframes bc-strike{to{background-size:100% 1.5px}}
+@keyframes bc-grow-x{from{transform:scaleX(0)}}
+@keyframes bc-grow-y{from{transform:scaleY(0)}}
+@keyframes bc-pop{40%{transform:scale(1.035)}}
+@keyframes bc-tick{from{transform:scale(0) rotate(-60deg)}}
+@keyframes bc-a1{to{transform:translate(-14%,18%) scale(1.25)}}
+@keyframes bc-a2{to{transform:translate(22%,-16%) scale(1.15)}}
+@keyframes bc-a3{to{transform:translate(-40%,-30%) scale(1.5)}}
+@supports (animation-timeline:view()){
+[data-rv]{animation:bc-rise linear both;animation-timeline:view();animation-range:cover 0% cover 16%}
+[data-rv="scale"]{animation-name:bc-scale}
+[data-rv="side"]{animation-name:bc-side;animation-range:cover 6% cover 24%}
+[data-stagger]>*{animation:bc-rise linear both;animation-timeline:view();animation-range:cover calc(var(--si,0)*2.4%) cover calc(16% + var(--si,0)*2.4%)}
+${nth(i => `[data-stagger]>:nth-child(${i + 1})`, "--si", 6)}
+[data-ws] [data-w]{animation:bc-word linear both;animation-timeline:view();animation-range:cover calc(2% + var(--i,0)*1.1%) cover calc(15% + var(--i,0)*1.1%)}
+[data-strike]{background:linear-gradient(currentColor,currentColor) 0 58%/0% 1.5px no-repeat;animation:bc-strike linear both;animation-timeline:view();animation-range:cover 26% cover 44%}
+[data-rail-fill]{animation:bc-grow-y linear both;animation-timeline:view();animation-range:cover 14% cover 86%}
+[data-bc-progress]{display:block;animation:bc-grow-x linear both;animation-timeline:scroll(root)}
+}
+@media (prefers-reduced-motion:reduce){ #dc-root *,#prerender *,[data-bc-progress]{animation:none !important;transition:none !important} [data-bc-progress]{display:none !important} }`, "the motion styles");
 }
 
 // ── 4. Page shell ─────────────────────────────────────────────────────────
@@ -1906,6 +2200,7 @@ ${page.template ? `<script>window.__INSIGHTS_HTML = "%%INSIGHTS_HTML%%";</script
 <script defer src="${runtimeSrc}"></script>
 </head>
 <body>
+<div data-bc-progress="" aria-hidden="true"></div>
 <div id="prerender">${body}</div>
 <script>
 (function () {
@@ -1941,12 +2236,18 @@ ${page.template ? `<script>window.__INSIGHTS_HTML = "%%INSIGHTS_HTML%%";</script
   // Hand the page over from the pre-rendered copy to the live design once it
   // has rendered, with no visible swap.
   var pre = document.getElementById("prerender");
+  var t0 = performance.now(), root = document.documentElement;
   var x = document.createElement("x-dc");
   x.innerHTML = document.getElementById("dc-template").textContent.replace(/<\\\\\\/script/gi, "</script");
   pre.after(x);
   new MutationObserver(function (_, obs) {
     var live = document.getElementById("dc-root");
-    if (live && live.firstElementChild) { pre.remove(); obs.disconnect(); }
+    if (live && live.firstElementChild) {
+      // Entrances carry on from where the pre-rendered copy had got to.
+      root.style.setProperty("--bc-el", ((performance.now() - t0) / 1000).toFixed(3) + "s");
+      setTimeout(function () { root.style.setProperty("--bc-el", "0s"); }, 2600);
+      pre.remove(); obs.disconnect();
+    }
   }).observe(document.body, { childList: true, subtree: true });
   // Ctrl/Cmd/Shift-click opens a new tab as usual; a plain click on a
   // navigation link switches page in place once the design is live.
@@ -1959,6 +2260,19 @@ ${page.template ? `<script>window.__INSIGHTS_HTML = "%%INSIGHTS_HTML%%";</script
     var a = e.target.closest && e.target.closest("a[data-nav]");
     if (a && document.getElementById("dc-root")) e.preventDefault();
   });
+  // The glow on the green bands and the tilt of the sample pack follow the pointer.
+  if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    document.addEventListener("pointermove", function (e) {
+      if (!e.target.closest) return;
+      var g = e.target.closest("[data-glow]"), t = e.target.closest("[data-tilt]"), r;
+      if (g) { r = g.getBoundingClientRect(); g.style.setProperty("--gx", (e.clientX - r.left) + "px"); g.style.setProperty("--gy", (e.clientY - r.top) + "px"); }
+      if (t) { r = t.getBoundingClientRect(); t.style.setProperty("--ry", (((e.clientX - r.left) / r.width - .5) * 10).toFixed(2) + "deg"); t.style.setProperty("--rx", ((.5 - (e.clientY - r.top) / r.height) * 8).toFixed(2) + "deg"); }
+    }, { passive: true });
+    document.addEventListener("pointerout", function (e) {
+      var t = e.target.closest && e.target.closest("[data-tilt]");
+      if (t && !t.contains(e.relatedTarget)) { t.style.setProperty("--rx", "0deg"); t.style.setProperty("--ry", "0deg"); }
+    });
+  }
 })();
 </script>
 <section id="cc" role="region" aria-label="Cookie choice" aria-live="polite" data-nosnippet hidden></section>

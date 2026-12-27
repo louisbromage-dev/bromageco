@@ -30,9 +30,18 @@ If the build stops with "the design has changed shape", a part of the design the
 ## Home page
 
 - The home page body comes from the "Bromage & Co website redesign" design canvas, not from `design/export.html`: step 3e in `tools/build.mjs` replaces the export's home page with it. Edit the wording and layout there.
-- Brand green bands (`[data-dk]`) run to the edges of the window; everything else sits in the page column. Sections marked `data-rv` rise in as they scroll into view (browsers without scroll-driven animations show them as normal), and all motion stops for visitors who ask for reduced motion.
+- Brand green bands (`[data-dk]` with `data-band`) run to the edges of the window; everything else sits in the page column.
 - The price builder reads `builder_packages` like the rest of the site (the cheapest price in each category); payroll uses the design's own rates.
 - The campaign card uses the same values as before, so it still switches tier by date.
+
+## Motion
+
+Step 3f in `tools/build.mjs` adds one motion system to every page, and redraws the package builder page in the home page's style:
+
+- Headings come in word by word (`data-wl` on the h1 as the page opens, `data-ws` on h2s as they scroll into view). Every section rises in as it is reached (`data-rv`), and a progress line at the top of the window follows the scroll.
+- The green bands have slow drifting light (`data-aurora`) and a glow that follows the pointer (`data-glow`). The sample pack tilts with the pointer. Totals count up and down (`data-count`), and options pop when picked.
+- Entrances that run on a clock (`data-in`, the h1 words) are timed from the first paint through `--bc-el`, which the hand-over script in the page shell sets, so they do not replay when the live page replaces the pre-rendered one.
+- Scroll-linked effects need a browser with scroll-driven animations (Chrome, Edge, Safari 26). Other browsers show the page at rest. All motion is off for visitors who ask for reduced motion.
 
 ## Typography
 
