@@ -1855,7 +1855,7 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
     const NUM = `font:600 14px/1 ${B};color:var(--a);border:1px solid var(--a);border-radius:999px;padding:8px 12px;flex:none`;
     const H2 = `margin:0;font:500 clamp(25px,2.6vw,33px)/1.12 ${H};letter-spacing:-.01em`;
     const NOTE = `margin:0;font:400 15.5px/1.6 ${B};color:var(--m);text-wrap:pretty`;
-    const head = (num, title) => `<div style="display:flex;align-items:center;gap:14px"><span style="${NUM}">${num}</span><h2 style="${H2}">${title}</h2></div>`;
+    const head = title => `<div style="display:flex;align-items:center;gap:14px"><span data-num="" style="${NUM}"></span><h2 style="${H2}">${title}</h2></div>`;
     const OPT = "text-align:left;cursor:pointer;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-height:44px";
     const TICK = `<span data-tick="" aria-hidden="true" style="font:600 15px/1 ${B}">`;
     const ROUND = `width:52px;height:52px;border-radius:50%;border:1px solid var(--l2);background:var(--s);color:var(--t);font:500 24px/1 ${B};cursor:pointer`;
@@ -1865,6 +1865,14 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
               <button type="button" aria-label="More" sc-camel-on-click="{{ ${inc} }}" style="${ROUND}">+</button>
               <span style="font:400 15.5px/1.4 ${B};color:var(--m)">${unit}</span>
             </div>`;
+    // Payroll and partner returns ask "how many" inside their own step.
+    logic = replaceOnce(logic, `          noneBg: on ? "var(--surface)" : "rgba(47,85,70,.16)",`, `          countOn: c.computed === "payroll" ? on : c.computed === "partners" ? on && !this.state.chosen.llp : false,
+          count: c.computed === "payroll" ? this.state.employees : this.state.partners,
+          unit: c.computed === "payroll" ? "people paid each month" : "partners in the business",
+          note: c.computed === "payroll" ? this.money(PAYROLL_BASE) + " base plus " + this.money(PAYROLL_PER_EMPLOYEE) + " per employee per month. Directors count." : this.money(PARTNER_SA_MONTHLY * 12) + " per partner per year, billed monthly.",
+          inc: () => this.setState(s => c.computed === "payroll" ? { employees: Math.min(250, s.employees + 1) } : { partners: Math.min(20, s.partners + 1) }),
+          dec: () => this.setState(s => c.computed === "payroll" ? { employees: Math.max(1, s.employees - 1) } : { partners: Math.max(1, s.partners - 1) }),
+          noneBg: on ? "var(--surface)" : "rgba(47,85,70,.16)",`, "the how-many counters");
     const FIELD = `width:100%;box-sizing:border-box;border:1px solid var(--border-input);border-radius:14px;background:var(--s);padding:15px 16px;font:400 16px/1.4 ${B};color:var(--t)`;
     const LAB = `font:600 14.5px/1.3 ${B};color:var(--t)`;
     const PILL = `text-decoration:none;font:600 17px/1 ${B};padding:20px 30px;border-radius:999px;white-space:nowrap;cursor:pointer`;
@@ -1885,11 +1893,11 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
   </div>
 
   <div data-pk-grid="" style="padding:clamp(40px,5vw,72px) ${PAD} clamp(56px,7vw,104px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,3.4vw,48px);align-items:start">
-    <div data-rail="" style="position:relative;display:flex;flex-direction:column;gap:22px;min-width:0">
+    <div data-rail="" data-flow="" style="position:relative;display:flex;flex-direction:column;gap:clamp(28px,7vh,72px);min-width:0">
       <div data-rail-line="" aria-hidden="true" style="position:absolute;left:-22px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--l)"><div data-rail-fill="" style="width:100%;height:100%;border-radius:2px;background:var(--a);transform-origin:50% 0"></div></div>
 
-      <div data-rv="" style="${STEP}">
-        ${head("01", "What type of business are you?")}
+      <div data-step="first" style="${STEP}">
+        ${head("What type of business are you?")}
         <p style="${NOTE}">This shapes which services are relevant, so we only show you what actually applies.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px">
           <sc-for list="{{ entityOpts }}" as="e" hint-placeholder-count="4">
@@ -1899,58 +1907,45 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
             </button>
           </sc-for>
         </div>
-      </div>
-
-      <div data-rv="" style="${STEP}">
-        ${head("02", "What do you need doing?")}
-        <p style="${NOTE}">{{ entityHint }}</p>
+        <p style="${NOTE};background:var(--r);border-radius:14px;padding:14px 16px;color:var(--t2)">{{ entityHint }}</p>
         <p style="${NOTE};font-size:14.5px">{{ priceNote }}</p>
-        <div style="display:flex;flex-direction:column">
-          <sc-for list="{{ categories }}" as="c" hint-placeholder-count="5">
-            <div style="border-top:1px solid var(--l);padding:22px 0;display:flex;flex-direction:column;gap:14px">
-              <div><div style="font:600 19px/1.3 ${B}">{{ c.label }}</div><div style="font:400 15px/1.55 ${B};color:var(--m)">{{ c.body }}</div></div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px">
-                <sc-for list="{{ c.tiers }}" as="t" hint-placeholder-count="3">
-                  <button type="button" data-opt="" aria-pressed="{{ t.on }}" sc-camel-on-click="{{ t.select }}" style="${OPT};background:{{ t.bg }};border:1px solid {{ t.border }};color:{{ t.ink }}">
-                    <span style="display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 16px/1.3 ${B}">{{ t.name }}${TICK}{{ t.mark }}</span></span>
-                    <span style="font:600 15px/1.3 ${B};color:{{ t.accent }}">{{ t.priceLabel }}</span>
-                    <sc-if value="{{ t.hasDesc }}" hint-placeholder-val="{{ false }}">
-                      <span style="font:400 13.5px/1.45 ${B};color:{{ t.muted }}">{{ t.desc }}</span>
-                    </sc-if>
-                  </button>
-                </sc-for>
-                <button type="button" data-opt="" sc-camel-on-click="{{ c.selectNone }}" style="${OPT};justify-content:center;background:{{ c.noneBg }};border:1px solid {{ c.noneBorder }};color:var(--t);font:600 15px/1.3 ${B}">Not needed</button>
-              </div>
-              <sc-if value="{{ c.hasIncludes }}" hint-placeholder-val="{{ false }}">
-                <div style="display:flex;flex-wrap:wrap;gap:8px">
-                  <sc-for list="{{ c.includes }}" as="i" hint-placeholder-count="3">
-                    <span data-in="" style="font:500 13.5px/1.3 ${B};color:var(--a);background:var(--r);border-radius:999px;padding:8px 12px"><span aria-hidden="true">+ </span>{{ i.label }}</span>
-                  </sc-for>
-                </div>
-              </sc-if>
-            </div>
-          </sc-for>
-        </div>
       </div>
 
-      <sc-if value="{{ payrollOn }}" hint-placeholder-val="{{ false }}">
-        <div data-in="" style="${STEP}">
-          <div style="display:flex;align-items:center;gap:14px"><span style="${NUM}">{{ payrollStep }}</span><h2 style="${H2}">How many on the payroll?</h2></div>
-          <p style="${NOTE}">{{ payrollNote }}</p>
-          ${stepper("decEmp", "employees", "incEmp", "people paid each month")}
+      <sc-for list="{{ categories }}" as="c" hint-placeholder-count="5">
+        <div data-step="" style="${STEP}">
+          <div style="display:flex;align-items:center;gap:14px"><span data-num="" style="${NUM}"></span><h2 style="${H2}">{{ c.label }}</h2></div>
+          <p style="${NOTE}">{{ c.body }}</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px">
+            <sc-for list="{{ c.tiers }}" as="t" hint-placeholder-count="3">
+              <button type="button" data-opt="" aria-pressed="{{ t.on }}" sc-camel-on-click="{{ t.select }}" style="${OPT};background:{{ t.bg }};border:1px solid {{ t.border }};color:{{ t.ink }}">
+                <span style="display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 16px/1.3 ${B}">{{ t.name }}${TICK}{{ t.mark }}</span></span>
+                <span style="font:600 15px/1.3 ${B};color:{{ t.accent }}">{{ t.priceLabel }}</span>
+                <sc-if value="{{ t.hasDesc }}" hint-placeholder-val="{{ false }}">
+                  <span style="font:400 13.5px/1.45 ${B};color:{{ t.muted }}">{{ t.desc }}</span>
+                </sc-if>
+              </button>
+            </sc-for>
+            <button type="button" data-opt="" sc-camel-on-click="{{ c.selectNone }}" style="${OPT};justify-content:center;background:{{ c.noneBg }};border:1px solid {{ c.noneBorder }};color:var(--t);font:600 15px/1.3 ${B}">Not needed</button>
+          </div>
+          <sc-if value="{{ c.hasIncludes }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ c.includes }}" as="i" hint-placeholder-count="3">
+                <span data-in="" style="font:500 13.5px/1.3 ${B};color:var(--a);background:var(--r);border-radius:999px;padding:8px 12px"><span aria-hidden="true">+ </span>{{ i.label }}</span>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ c.countOn }}" hint-placeholder-val="{{ false }}">
+            <div data-in="" data-stepper="" style="--bc-dur:.5s;border-top:1px solid var(--l);padding-top:18px;display:flex;flex-direction:column;gap:14px">
+              <p style="${NOTE}">{{ c.note }}</p>
+              ${stepper("c.dec", "c.count", "c.inc", "{{ c.unit }}")}
+              <div><button type="button" data-next="" style="background:var(--a);color:var(--oa);border:1px solid var(--a);${PILL};font-size:15.5px;padding:16px 24px">Next</button></div>
+            </div>
+          </sc-if>
         </div>
-      </sc-if>
+      </sc-for>
 
-      <sc-if value="{{ partnersOn }}" hint-placeholder-val="{{ false }}">
-        <div data-in="" style="${STEP}">
-          <div style="display:flex;align-items:center;gap:14px"><span style="${NUM}">{{ partnersStep }}</span><h2 style="${H2}">How many partners need a return?</h2></div>
-          <p style="${NOTE}">{{ partnersNote }}</p>
-          ${stepper("decPartners", "partners", "incPartners", "partners in the business")}
-        </div>
-      </sc-if>
-
-      <div id="pk-send" data-rv="" style="${STEP};scroll-margin-top:110px">
-        <div style="display:flex;align-items:center;gap:14px"><span style="${NUM}">{{ contactStep }}</span><h2 style="${H2}">Where shall we send the summary?</h2></div>
+      <div id="pk-send" data-step="" style="${STEP};scroll-margin-top:110px">
+        ${head("Where shall we send the summary?")}
         <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
           <div data-in="" role="status" style="background:var(--r);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start">
             <div style="font:600 27px/1.15 ${H}">Your package is ready{{ sentName }}.</div>
@@ -2082,6 +2077,9 @@ ${nth(i => `[data-w="${i}"]`, "--i", 16)}
 [data-opt][aria-pressed="true"] [data-tick]{animation:bc-tick .45s cubic-bezier(.2,.7,.2,1) both}
 #dc-root a[data-nav],#dc-root button{transition:transform .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease,filter .2s ease}
 #dc-root a[data-nav]:active,#dc-root button:active{transform:scale(.97)}
+[data-flow]{counter-reset:bcstep}
+[data-step]{counter-increment:bcstep;transform-origin:50% 50%}
+[data-num]::before{content:counter(bcstep,decimal-leading-zero)}
 [data-bc-progress]{display:none;position:fixed;left:0;top:0;z-index:60;width:100%;height:3px;background:#44705c;transform-origin:0 50%;pointer-events:none}
 [data-pk-mini]{display:none}
 @media (max-width:900px){ [data-pk-grid]{grid-template-columns:minmax(0,1fr) !important} [data-pk-sum]{position:relative !important;top:auto !important} [data-pk-mini]{display:flex} [data-rail-line]{display:none} }
@@ -2091,6 +2089,8 @@ ${nth(i => `[data-w="${i}"]`, "--i", 16)}
 @keyframes bc-side{from{opacity:0;transform:translateX(40px)}}
 @keyframes bc-strike{to{background-size:100% 1.5px}}
 @keyframes bc-grow-x{from{transform:scaleX(0)}}
+@keyframes bc-focus-out{exit 25%{opacity:1;transform:none}exit 100%{opacity:.12;transform:translateY(-50px) scale(.93)}}
+@keyframes bc-focus{entry 0%{opacity:.12;transform:translateY(70px) scale(.93)}entry 75%{opacity:1;transform:none}exit 25%{opacity:1;transform:none}exit 100%{opacity:.12;transform:translateY(-50px) scale(.93)}}
 @keyframes bc-grow-y{from{transform:scaleY(0)}}
 @keyframes bc-pop{40%{transform:scale(1.035)}}
 @keyframes bc-tick{from{transform:scale(0) rotate(-60deg)}}
@@ -2105,6 +2105,8 @@ ${nth(i => `[data-w="${i}"]`, "--i", 16)}
 ${nth(i => `[data-stagger]>:nth-child(${i + 1})`, "--si", 6)}
 [data-ws] [data-w]{animation:bc-word linear both;animation-timeline:view();animation-range:cover calc(2% + var(--i,0)*1.1%) cover calc(15% + var(--i,0)*1.1%)}
 [data-strike]{background:linear-gradient(currentColor,currentColor) 0 58%/0% 1.5px no-repeat;animation:bc-strike linear both;animation-timeline:view();animation-range:cover 26% cover 44%}
+[data-flow] [data-step]{animation:bc-focus linear both;animation-timeline:view()}
+[data-flow] [data-step="first"]{animation-name:bc-focus-out}
 [data-rail-fill]{animation:bc-grow-y linear both;animation-timeline:view();animation-range:cover 14% cover 86%}
 [data-bc-progress]{display:block;animation:bc-grow-x linear both;animation-timeline:scroll(root)}
 }
@@ -2259,6 +2261,20 @@ ${page.template ? `<script>window.__INSIGHTS_HTML = "%%INSIGHTS_HTML%%";</script
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[data-nav]");
     if (a && document.getElementById("dc-root")) e.preventDefault();
+  });
+  // The package builder moves on to the next step once a choice is made
+  // (a step that then asks "how many" waits for its Next button).
+  document.addEventListener("click", function (e) {
+    var o = e.target.closest && e.target.closest("[data-flow] [data-opt],[data-flow] [data-next]");
+    var step = o && o.closest("[data-step]");
+    if (!step) return;
+    var i = Array.prototype.indexOf.call(document.querySelectorAll("[data-flow] [data-step]"), step), viaNext = o.hasAttribute("data-next");
+    setTimeout(function () {
+      var all = document.querySelectorAll("[data-flow] [data-step]"), to = all[i + 1];
+      if (!to || (!viaNext && all[i] && all[i].querySelector("[data-stepper]"))) return;
+      var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      to.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: to.offsetHeight > innerHeight - 140 ? "start" : "center" });
+    }, 280);
   });
   // The glow on the green bands and the tilt of the sample pack follow the pointer.
   if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {

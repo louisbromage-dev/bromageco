@@ -551,6 +551,9 @@ a[data-nav] { color: buttontext; text-decoration: none; display: inline-block; t
 [data-opt][aria-pressed="true"] [data-tick] { animation: 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0s 1 normal both running bc-tick; }
 #dc-root a[data-nav], #dc-root button { transition: transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s, filter 0.2s; }
 #dc-root a[data-nav]:active, #dc-root button:active { transform: scale(0.97); }
+[data-flow] { counter-reset: bcstep 0; }
+[data-step] { counter-increment: bcstep 1; transform-origin: 50% 50%; }
+[data-num]::before { content: counter(bcstep, decimal-leading-zero); }
 [data-bc-progress] { display: none; position: fixed; left: 0px; top: 0px; z-index: 60; width: 100%; height: 3px; background: rgb(68, 112, 92); transform-origin: 0px 50%; pointer-events: none; }
 [data-pk-mini] { display: none; }
 @media (max-width: 900px) {
@@ -576,6 +579,16 @@ a[data-nav] { color: buttontext; text-decoration: none; display: inline-block; t
 }
 @keyframes bc-grow-x { 
   0% { transform: scaleX(0); }
+}
+@keyframes bc-focus-out { 
+  exit 25% { opacity: 1; transform: none; }
+  exit 100% { opacity: 0.12; transform: translateY(-50px) scale(0.93); }
+}
+@keyframes bc-focus { 
+  entry 0% { opacity: 0.12; transform: translateY(70px) scale(0.93); }
+  entry 75% { opacity: 1; transform: none; }
+  exit 25% { opacity: 1; transform: none; }
+  exit 100% { opacity: 0.12; transform: translateY(-50px) scale(0.93); }
 }
 @keyframes bc-grow-y { 
   0% { transform: scaleY(0); }
@@ -608,6 +621,8 @@ a[data-nav] { color: buttontext; text-decoration: none; display: inline-block; t
   [data-stagger] > :nth-child(6) { --si: 5; }
   [data-ws] [data-w] { animation-duration: auto; animation-timing-function: linear; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: both; animation-play-state: running; animation-name: bc-word; animation-timeline: view(); animation-range: cover calc(2% + var(--i,0)*1.1%) cover calc(15% + var(--i,0)*1.1%); }
   [data-strike] { background: linear-gradient(currentcolor, currentcolor) 0px 58% / 0% 1.5px no-repeat; animation-duration: auto; animation-timing-function: linear; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: both; animation-play-state: running; animation-name: bc-strike; animation-timeline: view(); animation-range: cover 26% cover 44%; }
+  [data-flow] [data-step] { animation-duration: auto; animation-timing-function: linear; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: both; animation-play-state: running; animation-name: bc-focus; animation-range: normal; animation-timeline: view(); }
+  [data-flow] [data-step="first"] { animation-name: bc-focus-out; }
   [data-rail-fill] { animation-duration: auto; animation-timing-function: linear; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: both; animation-play-state: running; animation-name: bc-grow-y; animation-timeline: view(); animation-range: cover 14% cover 86%; }
   [data-bc-progress] { display: block; animation-duration: auto; animation-timing-function: linear; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: both; animation-play-state: running; animation-name: bc-grow-x; animation-range: normal; animation-timeline: scroll(root); }
 }
@@ -1174,6 +1189,9 @@ a[data-nav]{color:ButtonText;text-decoration:none;display:inline-block;text-alig
 [data-opt][aria-pressed="true"] [data-tick]{animation:bc-tick .45s cubic-bezier(.2,.7,.2,1) both}
 #dc-root a[data-nav],#dc-root button{transition:transform .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease,filter .2s ease}
 #dc-root a[data-nav]:active,#dc-root button:active{transform:scale(.97)}
+[data-flow]{counter-reset:bcstep}
+[data-step]{counter-increment:bcstep;transform-origin:50% 50%}
+[data-num]::before{content:counter(bcstep,decimal-leading-zero)}
 [data-bc-progress]{display:none;position:fixed;left:0;top:0;z-index:60;width:100%;height:3px;background:#44705c;transform-origin:0 50%;pointer-events:none}
 [data-pk-mini]{display:none}
 @media (max-width:900px){ [data-pk-grid]{grid-template-columns:minmax(0,1fr) !important} [data-pk-sum]{position:relative !important;top:auto !important} [data-pk-mini]{display:flex} [data-rail-line]{display:none} }
@@ -1183,6 +1201,8 @@ a[data-nav]{color:ButtonText;text-decoration:none;display:inline-block;text-alig
 @keyframes bc-side{from{opacity:0;transform:translateX(40px)}}
 @keyframes bc-strike{to{background-size:100% 1.5px}}
 @keyframes bc-grow-x{from{transform:scaleX(0)}}
+@keyframes bc-focus-out{exit 25%{opacity:1;transform:none}exit 100%{opacity:.12;transform:translateY(-50px) scale(.93)}}
+@keyframes bc-focus{entry 0%{opacity:.12;transform:translateY(70px) scale(.93)}entry 75%{opacity:1;transform:none}exit 25%{opacity:1;transform:none}exit 100%{opacity:.12;transform:translateY(-50px) scale(.93)}}
 @keyframes bc-grow-y{from{transform:scaleY(0)}}
 @keyframes bc-pop{40%{transform:scale(1.035)}}
 @keyframes bc-tick{from{transform:scale(0) rotate(-60deg)}}
@@ -1197,6 +1217,8 @@ a[data-nav]{color:ButtonText;text-decoration:none;display:inline-block;text-alig
 [data-stagger]>:nth-child(1){--si:0}[data-stagger]>:nth-child(2){--si:1}[data-stagger]>:nth-child(3){--si:2}[data-stagger]>:nth-child(4){--si:3}[data-stagger]>:nth-child(5){--si:4}[data-stagger]>:nth-child(6){--si:5}
 [data-ws] [data-w]{animation:bc-word linear both;animation-timeline:view();animation-range:cover calc(2% + var(--i,0)*1.1%) cover calc(15% + var(--i,0)*1.1%)}
 [data-strike]{background:linear-gradient(currentColor,currentColor) 0 58%/0% 1.5px no-repeat;animation:bc-strike linear both;animation-timeline:view();animation-range:cover 26% cover 44%}
+[data-flow] [data-step]{animation:bc-focus linear both;animation-timeline:view()}
+[data-flow] [data-step="first"]{animation-name:bc-focus-out}
 [data-rail-fill]{animation:bc-grow-y linear both;animation-timeline:view();animation-range:cover 14% cover 86%}
 [data-bc-progress]{display:block;animation:bc-grow-x linear both;animation-timeline:scroll(root)}
 }
@@ -1652,11 +1674,11 @@ details > summary{list-style:none} details > summary::-webkit-details-marker{dis
   </div>
 
   <div data-pk-grid="" style="padding:clamp(40px,5vw,72px) clamp(20px,4.6vw,48px) clamp(56px,7vw,104px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,3.4vw,48px);align-items:start">
-    <div data-rail="" style="position:relative;display:flex;flex-direction:column;gap:22px;min-width:0">
+    <div data-rail="" data-flow="" style="position:relative;display:flex;flex-direction:column;gap:clamp(28px,7vh,72px);min-width:0">
       <div data-rail-line="" aria-hidden="true" style="position:absolute;left:-22px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--l)"><div data-rail-fill="" style="width:100%;height:100%;border-radius:2px;background:var(--a);transform-origin:50% 0"></div></div>
 
-      <div data-rv="" style="background:var(--s);border:1px solid var(--l);border-radius:26px;padding:clamp(22px,2.8vw,36px);display:flex;flex-direction:column;gap:18px">
-        <div style="display:flex;align-items:center;gap:14px"><span style="font:600 14px/1 var(--font-body);color:var(--a);border:1px solid var(--a);border-radius:999px;padding:8px 12px;flex:none">01</span><h2 style="margin:0;font:500 clamp(25px,2.6vw,33px)/1.12 var(--font-heading);letter-spacing:-.01em" data-ws=""><span data-w="0">What</span> <span data-w="1">type</span> <span data-w="2">of</span> <span data-w="3">business</span> <span data-w="4">are</span> <span data-w="5">you?</span></h2></div>
+      <div data-step="first" style="background:var(--s);border:1px solid var(--l);border-radius:26px;padding:clamp(22px,2.8vw,36px);display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;align-items:center;gap:14px"><span data-num="" style="font:600 14px/1 var(--font-body);color:var(--a);border:1px solid var(--a);border-radius:999px;padding:8px 12px;flex:none"></span><h2 style="margin:0;font:500 clamp(25px,2.6vw,33px)/1.12 var(--font-heading);letter-spacing:-.01em" data-ws=""><span data-w="0">What</span> <span data-w="1">type</span> <span data-w="2">of</span> <span data-w="3">business</span> <span data-w="4">are</span> <span data-w="5">you?</span></h2></div>
         <p style="margin:0;font:400 15.5px/1.6 var(--font-body);color:var(--m);text-wrap:pretty">This shapes which services are relevant, so we only show you what actually applies.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px">
           <sc-for list="{{ entityOpts }}" as="e" hint-placeholder-count="4">
@@ -1666,68 +1688,50 @@ details > summary{list-style:none} details > summary::-webkit-details-marker{dis
             </button>
           </sc-for>
         </div>
-      </div>
-
-      <div data-rv="" style="background:var(--s);border:1px solid var(--l);border-radius:26px;padding:clamp(22px,2.8vw,36px);display:flex;flex-direction:column;gap:18px">
-        <div style="display:flex;align-items:center;gap:14px"><span style="font:600 14px/1 var(--font-body);color:var(--a);border:1px solid var(--a);border-radius:999px;padding:8px 12px;flex:none">02</span><h2 style="margin:0;font:500 clamp(25px,2.6vw,33px)/1.12 var(--font-heading);letter-spacing:-.01em" data-ws=""><span data-w="0">What</span> <span data-w="1">do</span> <span data-w="2">you</span> <span data-w="3">need</span> <span data-w="4">doing?</span></h2></div>
-        <p style="margin:0;font:400 15.5px/1.6 var(--font-body);color:var(--m);text-wrap:pretty">{{ entityHint }}</p>
+        <p style="margin:0;font:400 15.5px/1.6 var(--font-body);color:var(--m);text-wrap:pretty;background:var(--r);border-radius:14px;padding:14px 16px;color:var(--t2)">{{ entityHint }}</p>
         <p style="margin:0;font:400 15.5px/1.6 var(--font-body);color:var(--m);text-wrap:pretty;font-size:14.5px">{{ priceNote }}</p>
-        <div style="display:flex;flex-direction:column">
-          <sc-for list="{{ categories }}" as="c" hint-placeholder-count="5">
-            <div style="border-top:1px solid var(--l);padding:22px 0;display:flex;flex-direction:column;gap:14px">
-              <div><div style="font:600 19px/1.3 var(--font-body)">{{ c.label }}</div><div style="font:400 15px/1.55 var(--font-body);color:var(--m)">{{ c.body }}</div></div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px">
-                <sc-for list="{{ c.tiers }}" as="t" hint-placeholder-count="3">
-                  <button type="button" data-opt="" aria-pressed="{{ t.on }}" sc-camel-on-click="{{ t.select }}" style="text-align:left;cursor:pointer;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-height:44px;background:{{ t.bg }};border:1px solid {{ t.border }};color:{{ t.ink }}">
-                    <span style="display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 16px/1.3 var(--font-body)">{{ t.name }}<span data-tick="" aria-hidden="true" style="font:600 15px/1 var(--font-body)">{{ t.mark }}</span></span>
-                    <span style="font:600 15px/1.3 var(--font-body);color:{{ t.accent }}">{{ t.priceLabel }}</span>
-                    <sc-if value="{{ t.hasDesc }}" hint-placeholder-val="{{ false }}">
-                      <span style="font:400 13.5px/1.45 var(--font-body);color:{{ t.muted }}">{{ t.desc }}</span>
-                    </sc-if>
-                  </button>
-                </sc-for>
-                <button type="button" data-opt="" sc-camel-on-click="{{ c.selectNone }}" style="text-align:left;cursor:pointer;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-height:44px;justify-content:center;background:{{ c.noneBg }};border:1px solid {{ c.noneBorder }};color:var(--t);font:600 15px/1.3 var(--font-body)">Not needed</button>
-              </div>
-              <sc-if value="{{ c.hasIncludes }}" hint-placeholder-val="{{ false }}">
-                <div style="display:flex;flex-wrap:wrap;gap:8px">
-                  <sc-for list="{{ c.includes }}" as="i" hint-placeholder-count="3">
-                    <span data-in="" style="font:500 13.5px/1.3 var(--font-body);color:var(--a);background:var(--r);border-radius:999px;padding:8px 12px"><span aria-hidden="true">+ </span>{{ i.label }}</span>
-                  </sc-for>
-                </div>
-              </sc-if>
-            </div>
-          </sc-for>
-        </div>
       </div>
 
-      <sc-if value="{{ payrollOn }}" hint-placeholder-val="{{ false }}">
-        <div data-in="" style="background:var(--s);border:1px solid var(--l);border-radius:26px;padding:clamp(22px,2.8vw,36px);display:flex;flex-direction:column;gap:18px">
-          <div style="display:flex;align-items:center;gap:14px"><span style="font:600 14px/1 var(--font-body);color:var(--a);border:1px solid var(--a);border-radius:999px;padding:8px 12px;flex:none">{{ payrollStep }}</span><h2 style="margin:0;font:500 clamp(25px,2.6vw,33px)/1.12 var(--font-heading);letter-spacing:-.01em" data-ws=""><span data-w="0">How</span> <span data-w="1">many</span> <span data-w="2">on</span> <span data-w="3">the</span> <span data-w="4">payroll?</span></h2></div>
-          <p style="margin:0;font:400 15.5px/1.6 var(--font-body);color:var(--m);text-wrap:pretty">{{ payrollNote }}</p>
-          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-              <button type="button" aria-label="Fewer" sc-camel-on-click="{{ decEmp }}" style="width:52px;height:52px;border-radius:50%;border:1px solid var(--l2);background:var(--s);color:var(--t);font:500 24px/1 var(--font-body);cursor:pointer">–</button>
-              <div data-count="" aria-live="polite" style="--bc-n:{{ employees }};min-width:1.4em;text-align:center;font:600 44px/1 var(--font-body);color:var(--a)"><span>{{ employees }}</span></div>
-              <button type="button" aria-label="More" sc-camel-on-click="{{ incEmp }}" style="width:52px;height:52px;border-radius:50%;border:1px solid var(--l2);background:var(--s);color:var(--t);font:500 24px/1 var(--font-body);cursor:pointer">+</button>
-              <span style="font:400 15.5px/1.4 var(--font-body);color:var(--m)">people paid each month</span>
+      <sc-for list="{{ categories }}" as="c" hint-placeholder-count="5">
+        <div data-step="" style="background:var(--s);border:1px solid var(--l);border-radius:26px;padding:clamp(22px,2.8vw,36px);display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;align-items:center;gap:14px"><span data-num="" style="font:600 14px/1 var(--font-body);color:var(--a);border:1px solid var(--a);border-radius:999px;padding:8px 12px;flex:none"></span><h2 style="margin:0;font:500 clamp(25px,2.6vw,33px)/1.12 var(--font-heading);letter-spacing:-.01em" data-rv="">{{ c.label }}</h2></div>
+          <p style="margin:0;font:400 15.5px/1.6 var(--font-body);color:var(--m);text-wrap:pretty">{{ c.body }}</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px">
+            <sc-for list="{{ c.tiers }}" as="t" hint-placeholder-count="3">
+              <button type="button" data-opt="" aria-pressed="{{ t.on }}" sc-camel-on-click="{{ t.select }}" style="text-align:left;cursor:pointer;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-height:44px;background:{{ t.bg }};border:1px solid {{ t.border }};color:{{ t.ink }}">
+                <span style="display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 16px/1.3 var(--font-body)">{{ t.name }}<span data-tick="" aria-hidden="true" style="font:600 15px/1 var(--font-body)">{{ t.mark }}</span></span>
+                <span style="font:600 15px/1.3 var(--font-body);color:{{ t.accent }}">{{ t.priceLabel }}</span>
+                <sc-if value="{{ t.hasDesc }}" hint-placeholder-val="{{ false }}">
+                  <span style="font:400 13.5px/1.45 var(--font-body);color:{{ t.muted }}">{{ t.desc }}</span>
+                </sc-if>
+              </button>
+            </sc-for>
+            <button type="button" data-opt="" sc-camel-on-click="{{ c.selectNone }}" style="text-align:left;cursor:pointer;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-height:44px;justify-content:center;background:{{ c.noneBg }};border:1px solid {{ c.noneBorder }};color:var(--t);font:600 15px/1.3 var(--font-body)">Not needed</button>
+          </div>
+          <sc-if value="{{ c.hasIncludes }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ c.includes }}" as="i" hint-placeholder-count="3">
+                <span data-in="" style="font:500 13.5px/1.3 var(--font-body);color:var(--a);background:var(--r);border-radius:999px;padding:8px 12px"><span aria-hidden="true">+ </span>{{ i.label }}</span>
+              </sc-for>
             </div>
-        </div>
-      </sc-if>
-
-      <sc-if value="{{ partnersOn }}" hint-placeholder-val="{{ false }}">
-        <div data-in="" style="background:var(--s);border:1px solid var(--l);border-radius:26px;padding:clamp(22px,2.8vw,36px);display:flex;flex-direction:column;gap:18px">
-          <div style="display:flex;align-items:center;gap:14px"><span style="font:600 14px/1 var(--font-body);color:var(--a);border:1px solid var(--a);border-radius:999px;padding:8px 12px;flex:none">{{ partnersStep }}</span><h2 style="margin:0;font:500 clamp(25px,2.6vw,33px)/1.12 var(--font-heading);letter-spacing:-.01em" data-ws=""><span data-w="0">How</span> <span data-w="1">many</span> <span data-w="2">partners</span> <span data-w="3">need</span> <span data-w="4">a</span> <span data-w="5">return?</span></h2></div>
-          <p style="margin:0;font:400 15.5px/1.6 var(--font-body);color:var(--m);text-wrap:pretty">{{ partnersNote }}</p>
-          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-              <button type="button" aria-label="Fewer" sc-camel-on-click="{{ decPartners }}" style="width:52px;height:52px;border-radius:50%;border:1px solid var(--l2);background:var(--s);color:var(--t);font:500 24px/1 var(--font-body);cursor:pointer">–</button>
-              <div data-count="" aria-live="polite" style="--bc-n:{{ partners }};min-width:1.4em;text-align:center;font:600 44px/1 var(--font-body);color:var(--a)"><span>{{ partners }}</span></div>
-              <button type="button" aria-label="More" sc-camel-on-click="{{ incPartners }}" style="width:52px;height:52px;border-radius:50%;border:1px solid var(--l2);background:var(--s);color:var(--t);font:500 24px/1 var(--font-body);cursor:pointer">+</button>
-              <span style="font:400 15.5px/1.4 var(--font-body);color:var(--m)">partners in the business</span>
+          </sc-if>
+          <sc-if value="{{ c.countOn }}" hint-placeholder-val="{{ false }}">
+            <div data-in="" data-stepper="" style="--bc-dur:.5s;border-top:1px solid var(--l);padding-top:18px;display:flex;flex-direction:column;gap:14px">
+              <p style="margin:0;font:400 15.5px/1.6 var(--font-body);color:var(--m);text-wrap:pretty">{{ c.note }}</p>
+              <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+              <button type="button" aria-label="Fewer" sc-camel-on-click="{{ c.dec }}" style="width:52px;height:52px;border-radius:50%;border:1px solid var(--l2);background:var(--s);color:var(--t);font:500 24px/1 var(--font-body);cursor:pointer">–</button>
+              <div data-count="" aria-live="polite" style="--bc-n:{{ c.count }};min-width:1.4em;text-align:center;font:600 44px/1 var(--font-body);color:var(--a)"><span>{{ c.count }}</span></div>
+              <button type="button" aria-label="More" sc-camel-on-click="{{ c.inc }}" style="width:52px;height:52px;border-radius:50%;border:1px solid var(--l2);background:var(--s);color:var(--t);font:500 24px/1 var(--font-body);cursor:pointer">+</button>
+              <span style="font:400 15.5px/1.4 var(--font-body);color:var(--m)">{{ c.unit }}</span>
             </div>
+              <div><button type="button" data-next="" style="background:var(--a);color:var(--oa);border:1px solid var(--a);text-decoration:none;font:600 17px/1 var(--font-body);padding:20px 30px;border-radius:999px;white-space:nowrap;cursor:pointer;font-size:15.5px;padding:16px 24px">Next</button></div>
+            </div>
+          </sc-if>
         </div>
-      </sc-if>
+      </sc-for>
 
-      <div id="pk-send" data-rv="" style="background:var(--s);border:1px solid var(--l);border-radius:26px;padding:clamp(22px,2.8vw,36px);display:flex;flex-direction:column;gap:18px;scroll-margin-top:110px">
-        <div style="display:flex;align-items:center;gap:14px"><span style="font:600 14px/1 var(--font-body);color:var(--a);border:1px solid var(--a);border-radius:999px;padding:8px 12px;flex:none">{{ contactStep }}</span><h2 style="margin:0;font:500 clamp(25px,2.6vw,33px)/1.12 var(--font-heading);letter-spacing:-.01em" data-ws=""><span data-w="0">Where</span> <span data-w="1">shall</span> <span data-w="2">we</span> <span data-w="3">send</span> <span data-w="4">the</span> <span data-w="5">summary?</span></h2></div>
+      <div id="pk-send" data-step="" style="background:var(--s);border:1px solid var(--l);border-radius:26px;padding:clamp(22px,2.8vw,36px);display:flex;flex-direction:column;gap:18px;scroll-margin-top:110px">
+        <div style="display:flex;align-items:center;gap:14px"><span data-num="" style="font:600 14px/1 var(--font-body);color:var(--a);border:1px solid var(--a);border-radius:999px;padding:8px 12px;flex:none"></span><h2 style="margin:0;font:500 clamp(25px,2.6vw,33px)/1.12 var(--font-heading);letter-spacing:-.01em" data-ws=""><span data-w="0">Where</span> <span data-w="1">shall</span> <span data-w="2">we</span> <span data-w="3">send</span> <span data-w="4">the</span> <span data-w="5">summary?</span></h2></div>
         <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
           <div data-in="" role="status" style="background:var(--r);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start">
             <div style="font:600 27px/1.15 var(--font-heading)">Your package is ready{{ sentName }}.</div>
@@ -3994,6 +3998,12 @@ class Component extends DCLogic {
               select: () => this.pick(c.cat, t.tier_key)
             };
           }),
+          countOn: c.computed === "payroll" ? on : c.computed === "partners" ? on && !this.state.chosen.llp : false,
+          count: c.computed === "payroll" ? this.state.employees : this.state.partners,
+          unit: c.computed === "payroll" ? "people paid each month" : "partners in the business",
+          note: c.computed === "payroll" ? this.money(PAYROLL_BASE) + " base plus " + this.money(PAYROLL_PER_EMPLOYEE) + " per employee per month. Directors count." : this.money(PARTNER_SA_MONTHLY * 12) + " per partner per year, billed monthly.",
+          inc: () => this.setState(s => c.computed === "payroll" ? { employees: Math.min(250, s.employees + 1) } : { partners: Math.min(20, s.partners + 1) }),
+          dec: () => this.setState(s => c.computed === "payroll" ? { employees: Math.max(1, s.employees - 1) } : { partners: Math.max(1, s.partners - 1) }),
           noneBg: on ? "var(--surface)" : "rgba(47,85,70,.16)",
           noneBorder: on ? "rgba(27,31,28,.22)" : "#44705c",
           selectNone: () => this.setState(s => ({ chosen: { ...s.chosen, [c.cat]: null } })),
@@ -4067,6 +4077,20 @@ class Component extends DCLogic {
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[data-nav]");
     if (a && document.getElementById("dc-root")) e.preventDefault();
+  });
+  // The package builder moves on to the next step once a choice is made
+  // (a step that then asks "how many" waits for its Next button).
+  document.addEventListener("click", function (e) {
+    var o = e.target.closest && e.target.closest("[data-flow] [data-opt],[data-flow] [data-next]");
+    var step = o && o.closest("[data-step]");
+    if (!step) return;
+    var i = Array.prototype.indexOf.call(document.querySelectorAll("[data-flow] [data-step]"), step), viaNext = o.hasAttribute("data-next");
+    setTimeout(function () {
+      var all = document.querySelectorAll("[data-flow] [data-step]"), to = all[i + 1];
+      if (!to || (!viaNext && all[i] && all[i].querySelector("[data-stepper]"))) return;
+      var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      to.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: to.offsetHeight > innerHeight - 140 ? "start" : "center" });
+    }, 280);
   });
   // The glow on the green bands and the tilt of the sample pack follow the pointer.
   if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {

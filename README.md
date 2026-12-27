@@ -40,6 +40,7 @@ Step 3f in `tools/build.mjs` adds one motion system to every page, and redraws t
 
 - Headings come in word by word (`data-wl` on the h1 as the page opens, `data-ws` on h2s as they scroll into view). Every section rises in as it is reached (`data-rv`), and a progress line at the top of the window follows the scroll.
 - The green bands have slow drifting light (`data-aurora`) and a glow that follows the pointer (`data-glow`). The sample pack tilts with the pointer. Totals count up and down (`data-count`), and options pop when picked.
+- The package builder is one step per choice. Picking an option scrolls on to the next step (a step that asks "how many" waits for its Next button), each step comes into focus as it reaches the middle of the window, and the step numbers come from a CSS counter so they stay right whichever steps show.
 - Entrances that run on a clock (`data-in`, the h1 words) are timed from the first paint through `--bc-el`, which the hand-over script in the page shell sets, so they do not replay when the live page replaces the pre-rendered one.
 - Scroll-linked effects need a browser with scroll-driven animations (Chrome, Edge, Safari 26). Other browsers show the page at rest. All motion is off for visitors who ask for reduced motion.
 
