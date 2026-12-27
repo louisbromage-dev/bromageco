@@ -1530,6 +1530,293 @@ const THEME_CSS = `:root{${Object.entries(THEME).map(([k, v]) => `--${k}:${v}`).
   tint(`<div data-stack="" style="display:grid;grid-template-columns:1fr 340px;border-bottom:1px solid var(--border)">`, 1, "the package builder");
 }
 
+// ── 3e. Home page: the modern layout ─────────────────────────────────────
+// The home page body, redrawn from the "Bromage & Co website redesign"
+// design: a brand-green hero with a sample management pack, a moving strip
+// of accreditations, the Self Assessment card, why people switch, a price
+// builder, the case studies and reviews, and the questions, with rounded
+// cards and sections that rise in as they scroll into view. It replaces the
+// home page markup the steps above produced; the wording, the campaign card's
+// values and every price binding are the same. The header, footer and other
+// pages are untouched. Runs after the typography and colour steps, so it
+// writes the font and colour variables directly.
+{
+  const start = markup.indexOf(`<sc-if value="{{ isHome }}"`);
+  if (start === -1) fail("could not find the home page.");
+  const open = markup.indexOf(">", start) + 1;
+  let end = -1;
+  { const re = /<(\/?)sc-if\b[^>]*>/g; re.lastIndex = start; let d = 0;
+    for (let x; (x = re.exec(markup));) { if (!x[1]) d++; else if (!--d) { end = x.index; break; } } }
+  if (end === -1) fail("could not find the end of the home page.");
+  const old = markup.slice(open, end);
+  for (const need of ["{{ sa.cardHeading }}", "{{ review.quote }}", `list="{{ faq }}"`, "Most businesses don't change accountant because of tax."])
+    if (!old.includes(need)) fail(`the home page has changed shape (missing ${need}).`);
+  // "Rated 5.0 on Google", or the link to the reviews once config/site.json has one.
+  const rated = (old.match(/<a href="([^"]+)"[^>]*>(5\.0 from \d+ Google reviews[^<]*)<\/a>/) || []);
+  const CHIP = "font:600 15px/1 var(--font-body);color:var(--t);border:1px solid var(--l2);border-radius:999px;padding:12px 18px;white-space:nowrap;text-decoration:none";
+  const ratedChip = rated[1] ? `<a href="${rated[1]}" target="_blank" rel="noopener" style="${CHIP}">${rated[2]}</a>` : `<span style="${CHIP}">Rated 5.0 on Google</span>`;
+
+  const PAD = "clamp(20px,4.6vw,48px)";
+  const H = "var(--font-heading)", B = "var(--font-body)";
+  const H2 = `margin:0;font:500 clamp(34px,4.8vw,62px)/1.06 ${H};letter-spacing:-.015em;text-wrap:balance`;
+  const EM = `font-style:italic;color:var(--a)`;
+  const LEAD = `margin:0;font:400 clamp(17px,1.5vw,20px)/1.6 ${B};color:var(--t2);text-wrap:pretty`;
+  const PILL = `text-decoration:none;font:600 17px/1 ${B};padding:20px 30px;border-radius:999px;white-space:nowrap`;
+  const SOLID = `background:var(--a);color:var(--oa);border:1px solid var(--a);${PILL}`;
+  const GHOST = `background:transparent;color:var(--t);border:1px solid var(--l2);${PILL}`;
+  const CARD = "background:var(--s);border:1px solid var(--l);border-radius:22px";
+  const KPI = (label, value, accent) => `<div style="background:var(--r);border-radius:14px;padding:14px"><div style="font:500 12px/1.3 ${B};color:var(--m)">${label}</div><div style="font:600 26px/1.2 ${B};${accent ? "color:var(--a)" : ""}">${value}</div></div>`;
+  const bars = [46, 58, 52, 70, 64, 88].map((h, i) => `<div style="flex:1;height:${h}%;background:${i === 5 ? "var(--a)" : "var(--bar)"};border-radius:8px 8px 0 0"></div>`).join("");
+  const BADGES = ["CIMA practising certificate", "Xero certified advisor", "ICO registered ZC197639", "Professional indemnity insured", "AML supervised by CIMA"];
+  const strip = hidden => `<div${hidden ? ` aria-hidden="true"` : ""} style="display:flex">${BADGES.map(b => `<span style="font:600 14px/1 ${B};letter-spacing:.1em;text-transform:uppercase;color:var(--m);padding:0 28px;white-space:nowrap">${b} <span aria-hidden="true" style="color:var(--a);padding-left:52px">/</span></span>`).join("")}</div>`;
+  const TH = `text-align:left;vertical-align:bottom;font:600 14px/1.35 ${B}`;
+  const ROWS = [
+    ["Emails that sit for a week", "A reply within one working day"],
+    ["Accounts finished months after year end", "Accounts prepared early, while there's still time to act on them"],
+    ["A fee that grew with every question", "One fixed monthly fee. Questions are never billed"],
+    ["Only hearing from them at year end", "A pre-year-end tax review, and a call when something changes"],
+    ["Numbers filed, never explained", "A walkthrough before anything is filed"]
+  ].map(([had, get], i, all) => { const line = i === all.length - 1 ? "border-bottom:0" : "border-bottom:1px solid var(--l)";
+    return `<tr><td style="vertical-align:top;padding:18px 16px 18px 0;${line};font:400 16px/1.5 ${B};color:var(--m)">${had}</td><td style="vertical-align:top;padding:18px 0;${line};font:600 clamp(16.5px,1.6vw,20px)/1.4 ${B};color:var(--t)">${get}</td></tr>`; }).join("\n          ");
+  const LABEL = `font:600 13px/1.3 ${B};color:var(--a);margin-bottom:4px`;
+  const PARA = `margin:0;font:400 16px/1.6 ${B};color:var(--t2);text-wrap:pretty`;
+  const CASES = [
+    { title: "A group of e-commerce companies", lines: [
+      ["The problem", "Their previous accountant was hard to reach. When they did get in touch, it was usually to put the price up. The service felt off the shelf, work was done without asking first, and extra work they had never agreed to appeared on the invoice."],
+      ["What we did", "Took the group on, built a package around how the businesses actually run, and put a clear written agreement in place covering what's included, what isn't, and how anything new is agreed and priced before it starts."],
+      ["The result", "Regular contact, no surprise invoices, and a group that has stayed with us because they know what they're getting and what it costs."]] },
+    { title: "Three companies, one deadline", lines: [
+      ["The problem", "A group of three companies came to us close to their filing deadlines, with year-end figures that needed considerable checking and adjustment."],
+      ["What we did", "Worked through the records for all three, made the corrections, and prepared and filed the financial statements and CT600 returns for each."],
+      ["The result", "All three companies filed correctly, with support the directors could rely on through a high-pressure few weeks."]],
+      quote: "We are very grateful for your prompt, patient and thorough support throughout the process.", by: "Director, group of three companies" }
+  ].map(c => `<article data-rv="" data-lift="" style="${CARD};padding:clamp(24px,2.8vw,36px);display:flex;flex-direction:column;gap:18px">
+        <h3 style="margin:0;font:600 27px/1.15 ${H};letter-spacing:-.01em">${c.title}</h3>
+        ${c.lines.map(([l, t]) => `<div><div style="${LABEL}">${l}</div><p style="${PARA}">${t}</p></div>`).join("\n        ")}
+        ${c.quote ? `<blockquote style="margin:auto 0 0;padding-top:18px;border-top:1px solid var(--l);font:500 19px/1.5 ${B};color:var(--t)">"${c.quote}"<span style="display:block;margin-top:8px;font:400 14.5px/1.4 ${B};color:var(--m)">${c.by}</span></blockquote>` : ""}
+      </article>`).join("\n      ");
+  const ROUND = `width:48px;height:48px;border-radius:50%;border:1px solid var(--l2);background:transparent;color:var(--t);font:500 18px/1 ${B};cursor:pointer`;
+
+  const home = `
+<div data-home="" style="background:var(--g);color:var(--t);font-family:${B}">
+
+  <div data-dk="" style="position:relative">
+    <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><div style="position:absolute;right:2%;top:14%;width:min(680px,88%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a) 20%,transparent),transparent 62%)"></div></div>
+    <div style="position:relative;padding:clamp(56px,8vw,104px) ${PAD} clamp(48px,6vw,80px)">
+      <p style="margin:0 0 24px;font:600 15px/1.35 ${B};color:var(--a);display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:var(--a);flex:none;animation:bc-pulse 2.4s ease-in-out infinite"></span>Chartered Management Accountant in Fleet, Hampshire</p>
+      <h1 style="margin:0;font:500 clamp(44px,8.2vw,104px)/1 ${H};letter-spacing:-.02em;text-wrap:balance">Accounts and tax for <span style="${EM}">limited companies.</span></h1>
+      <div style="margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+        <div style="display:flex;flex-direction:column;gap:28px">
+          <p style="${LEAD};max-width:30em">Year-end accounts, corporation tax, VAT and payroll, for a fixed monthly fee.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a data-nav="" data-btn="" href="/contact/" sc-camel-on-click="{{ goContact }}" style="${SOLID}">Book a free call</a>
+            <a data-nav="" data-btn="" href="/packages/" sc-camel-on-click="{{ goPackage }}" style="${GHOST}">See monthly prices</a>
+          </div>
+          <a data-nav="" href="/advisory/" sc-camel-on-click="{{ goAdvisory }}" style="align-self:flex-start;text-align:left;font:400 15px/1.5 ${B};color:var(--m);text-decoration:underline;text-underline-offset:4px">Buying, selling or valuing a business? Advisory →</a>
+        </div>
+        <div aria-hidden="true" style="background:var(--s);border:1px solid var(--l);border-radius:22px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:22px;animation:bc-drift 7s ease-in-out infinite">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+            <div><div style="font:500 13px/1.3 ${B};color:var(--m)">Monthly management pack</div><div style="font:500 27px/1.15 ${H}">November, at a glance</div></div>
+            <span style="font:500 12px/1 ${B};color:var(--t2);border:1px solid var(--l2);border-radius:999px;padding:8px 12px;white-space:nowrap">Sample figures</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+            ${KPI("Revenue", "£48.2k")}${KPI("Gross margin", "41%")}${KPI("Cash in bank", "£62k", true)}
+          </div>
+          <div style="height:150px;display:flex;align-items:flex-end;gap:12px;border-bottom:1px solid var(--l);padding:0 4px">${bars}</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <div style="flex:1 1 200px;background:var(--r);border-radius:14px;padding:14px 16px;font:500 14px/1.45 ${B};color:var(--t2)"><span style="color:var(--a);font-weight:600">VAT return filed.</span> Nothing more to do this quarter.</div>
+            <div style="flex:1 1 200px;background:var(--r);border-radius:14px;padding:14px 16px;font:500 14px/1.45 ${B};color:var(--t2)"><span style="color:var(--t);font-weight:600">Next deadline: 31 January.</span> Already in hand.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div aria-label="Accreditations" style="position:relative;border-top:1px solid var(--l);overflow:hidden;padding:22px 0;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)">
+      <div style="display:flex;width:max-content;animation:bc-slide 38s linear infinite">${strip(false)}${strip(true)}</div>
+    </div>
+  </div>
+
+  <sc-if value="{{ saShowCard }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:clamp(56px,7vw,96px) ${PAD} 0">
+      <div data-rv="" aria-label="Self Assessment 2025/26 offer" role="region" style="background:var(--s);border:1px solid var(--a);border-radius:26px;padding:clamp(26px,3.4vw,44px);display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;justify-content:space-between">
+        <div style="flex:999 1 400px;display:flex;flex-direction:column;gap:12px">
+          <div style="font:600 14px/1.3 ${B};color:var(--a)">Self Assessment 2025/26</div>
+          <div style="font:500 clamp(34px,4.6vw,58px)/1.05 ${H};letter-spacing:-.015em;text-wrap:balance">{{ sa.cardHeading }}</div>
+          <p style="margin:0;font:400 17px/1.55 ${B};color:var(--t2);text-wrap:pretty">{{ sa.cardLine }}</p>
+          <sc-if value="{{ sa.hasNext }}" hint-placeholder-val="{{ true }}">
+            <div style="font:500 14.5px/1.4 ${B};color:var(--m)">{{ sa.nextLine }}</div>
+          </sc-if>
+        </div>
+        <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+          <a data-nav="" data-btn="" href="/tax-return/" sc-camel-on-click="{{ goTaxReturn }}" style="${SOLID}">{{ sa.cardBook }}</a>
+          <span style="font:400 14.5px/1.4 ${B};color:var(--m)">{{ sa.countdown }}</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <div style="padding:clamp(64px,8vw,120px) ${PAD}">
+    <h2 data-rv="" style="${H2};max-width:14em">Most businesses don't change accountant because of <span style="${EM}">tax.</span></h2>
+    <p data-rv="" style="${LEAD};margin-top:24px;max-width:36em">They change because communication is poor, advice comes too late, and they only hear from their accountant once a year. Here's what working with us looks like instead.</p>
+    <div data-rv="" style="margin-top:clamp(32px,4vw,52px);${CARD};padding:clamp(8px,2vw,24px) clamp(18px,3vw,36px)">
+      <table data-t="" style="width:100%;table-layout:fixed">
+        <thead><tr>
+          <th scope="col" style="width:44%;${TH};padding:18px 16px 14px 0;border-bottom:1px solid var(--l2);color:var(--m)">What clients tell us they had</th>
+          <th scope="col" style="width:56%;${TH};padding:18px 0 14px;border-bottom:1px solid var(--a);color:var(--a)">What you get here</th>
+        </tr></thead>
+        <tbody>
+          ${ROWS}
+        </tbody>
+      </table>
+    </div>
+    <div data-rv="" style="margin-top:28px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between">
+      <p style="margin:0;flex:999 1 400px;font:400 15.5px/1.6 ${B};color:var(--m);max-width:46em;text-wrap:pretty">Switching takes one call. We contact your old accountant, set up our authority with HMRC and Companies House, and map your next deadline. Mid-year is fine.</p>
+      <a data-nav="" data-btn="" href="/contact/" sc-camel-on-click="{{ goContact }}" style="${SOLID};font-size:16px;padding:18px 26px">Book a free switching call</a>
+    </div>
+  </div>
+
+  <div data-dk="">
+    <div style="padding:clamp(64px,8vw,120px) ${PAD};display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(36px,5vw,72px);align-items:start">
+      <div data-rv="" style="display:flex;flex-direction:column;gap:22px">
+        <h2 style="${H2}">Everything a limited company needs, for <span style="${EM}">one monthly fee.</span></h2>
+        <p style="${LEAD};max-width:30em">Pick what fits now and change it as the business grows. Every price is published.</p>
+        <p style="margin:0;font:400 15.5px/1.6 ${B};color:var(--m);max-width:34em;text-wrap:pretty">The core fee covers annual accounts, CT600, Companies House filing, a pre-year-end tax review and a walkthrough call.</p>
+      </div>
+      <div data-rv="" style="background:var(--s);border:1px solid var(--l);border-radius:26px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--r);border:1px solid var(--a);border-radius:16px;padding:18px 20px">
+          <div><div style="font:600 18px/1.3 ${B}">Company accounts and corporation tax</div><div style="font:400 14px/1.4 ${B};color:var(--m)">Always included</div></div>
+          <div style="font:600 24px/1 ${B};white-space:nowrap">{{ hbCore }}</div>
+        </div>
+        <sc-for list="{{ hbItems }}" as="x" hint-placeholder-count="4">
+          <button type="button" data-lift="" aria-pressed="{{ x.on }}" sc-camel-on-click="{{ x.toggle }}" style="display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;cursor:pointer;background:{{ x.bg }};border:1px solid {{ x.line }};border-radius:16px;padding:18px 20px;color:var(--t);min-height:44px">
+            <span><span style="display:block;font:600 18px/1.3 ${B}">{{ x.label }}</span><span style="display:block;font:400 14px/1.4 ${B};color:var(--m)">{{ x.note }}</span></span>
+            <span style="font:600 14px/1 ${B};color:{{ x.ink }};border:1px solid {{ x.ink }};border-radius:999px;padding:9px 14px;white-space:nowrap">{{ x.mark }}</span>
+          </button>
+        </sc-for>
+        <div aria-live="polite" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:14px 4px 4px">
+          <div style="font:500 15px/1.4 ${B};color:var(--m)">Your fixed monthly fee<br>{{ hbNote }}</div>
+          <div style="font:600 clamp(52px,5.6vw,72px)/1 ${B};color:var(--a)">{{ hbTotal }}</div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a data-nav="" data-btn="" href="/contact/" sc-camel-on-click="{{ goContact }}" style="${SOLID};flex:1 1 180px;text-align:center;font-size:16px;padding:18px 24px">Book a free call</a>
+          <a data-nav="" data-btn="" href="/packages/" sc-camel-on-click="{{ goPackage }}" style="${GHOST};flex:1 1 180px;text-align:center;font-size:16px;padding:18px 24px">Build the full package</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:clamp(64px,8vw,120px) ${PAD}">
+    <div data-rv="" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px">
+      <h2 style="${H2}">What that looks like <span style="${EM}">in practice.</span></h2>
+      ${ratedChip}
+    </div>
+    <div style="margin-top:clamp(32px,4vw,52px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px">
+      ${CASES}
+    </div>
+    <div data-rv="" style="margin-top:24px;background:var(--r);border-radius:22px;padding:clamp(24px,2.8vw,36px);display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between">
+      <figure aria-live="polite" style="margin:0;flex:999 1 400px;display:flex;flex-direction:column;gap:12px;max-width:52em">
+        <blockquote style="margin:0;font:400 clamp(17px,1.5vw,20px)/1.6 ${B};color:var(--t);text-wrap:pretty">{{ review.quote }}</blockquote>
+        <figcaption style="font:400 15px/1.4 ${B};color:var(--m)"><span style="font-weight:600;color:var(--a)">{{ review.name }}</span> · {{ review.org }} · Google review</figcaption>
+      </figure>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button type="button" data-btn="" aria-label="Previous review" sc-camel-on-click="{{ reviewPrev }}" style="${ROUND}">←</button>
+        <span style="font:500 14px/1 ${B};color:var(--m);min-width:44px;text-align:center">{{ reviewCount }}</span>
+        <button type="button" data-btn="" aria-label="Next review" sc-camel-on-click="{{ reviewNext }}" style="${ROUND}">→</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:0 ${PAD} clamp(64px,8vw,120px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(28px,5vw,64px);align-items:start">
+    <div data-rv="">
+      <h2 style="${H2}">Questions, answered <span style="${EM}">plainly.</span></h2>
+      <p style="margin:16px 0 0;font:400 15.5px/1.6 ${B};color:var(--m)">Anything not here, just ask. We don't charge for questions.</p>
+    </div>
+    <div data-rv="" style="display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{ faq }}" as="f" hint-placeholder-count="3">
+        <div style="${CARD};border-radius:18px;padding:4px 22px">
+          <button type="button" aria-expanded="{{ f.open }}" sc-camel-on-click="{{ f.toggle }}" style="width:100%;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:transparent;border:0;padding:14px 0;text-align:left;cursor:pointer;color:var(--t);font:600 18px/1.35 ${B}">{{ f.q }}<span aria-hidden="true" style="font:500 24px/1 ${B};color:var(--a)">{{ f.sign }}</span></button>
+          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;padding:0 0 20px;font:400 16px/1.65 ${B};color:var(--t2);text-wrap:pretty">{{ f.a }}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+</div>
+`;
+  markup = markup.slice(0, open) + home + markup.slice(end);
+
+  // The closing call to action on the home page: a brand-green block.
+  {
+    const cta = markup.indexOf(`<sc-if value="{{ showCta }}"`);
+    const a = markup.indexOf(`<sc-if value="{{ isHome }}"`, cta);
+    const b = markup.indexOf("</sc-if>", a);
+    if (cta === -1 || a === -1 || b === -1 || !markup.slice(a, b).includes("Ready for an accountant who keeps in touch?")) fail("could not find the home page's closing call to action.");
+    const LIGHT = `text-decoration:none;font:600 17px/1 ${B};padding:20px 30px;border-radius:999px;white-space:nowrap`;
+    markup = markup.slice(0, markup.indexOf(">", a) + 1) + `
+<div style="padding:0 clamp(8px,2vw,24px) clamp(24px,3vw,40px)">
+  <div data-rv="" style="box-sizing:border-box;background:#1f3d34;color:#FCFCFA;border-radius:32px;padding:clamp(44px,6vw,88px) clamp(24px,5vw,64px);display:flex;flex-direction:column;gap:26px;align-items:flex-start">
+    <h2 style="margin:0;font:500 clamp(38px,5.6vw,76px)/1.04 ${H};letter-spacing:-.015em;text-wrap:balance;max-width:13em">Ready for an accountant who keeps in touch?</h2>
+    <p style="margin:0;font:400 clamp(17px,1.5vw,20px)/1.55 ${B};color:#D5E0DA;max-width:34em">A free 20-minute call. No obligation, no pitch, and a fixed fee in writing if you'd like to go ahead.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a data-nav="" data-btn="" href="/contact/" sc-camel-on-click="{{ goContact }}" style="background:#FCFCFA;color:#142b24;border:1px solid #FCFCFA;${LIGHT}">Book a free call</a>
+      <a data-btn="" href="https://wa.me/447387835746" target="_blank" rel="noopener" style="background:transparent;color:#FCFCFA;border:1px solid rgba(255,255,255,.6);display:inline-block;${LIGHT}">WhatsApp Louis</a>
+    </div>
+  </div>
+</div>
+` + markup.slice(b);
+  }
+
+  // Theme variables (light by default, brand green inside [data-dk], which
+  // also paints its colour out to the window's edges), motion and hover.
+  markup = replaceOnce(markup, `@media (max-width:640px){ [data-steps3]{grid-template-columns:1fr !important} }`,
+    `@media (max-width:640px){ [data-steps3]{grid-template-columns:1fr !important} }
+[data-home]{--g:#FCFCFA;--s:#FFFFFF;--r:#F3F6F4;--t:#1b1f1c;--t2:#454B47;--m:#5E6661;--l:#E3E8E5;--l2:#B9C6BF;--a:#1f3d34;--oa:#FFFFFF;--bar:#CFE0D5}
+[data-dk]{--g:#1f3d34;--s:#17312A;--r:#254A3E;--t:#FCFCFA;--t2:#D5E0DA;--m:#A9BDB4;--l:rgba(255,255,255,.14);--l2:rgba(255,255,255,.36);--a:#CFE0D5;--oa:#142b24;--bar:#3A6354;background:var(--g);color:var(--t);box-shadow:0 0 0 100vmax var(--g);clip-path:inset(0 -100vmax)}
+[data-t]{border-collapse:separate;border-spacing:0}
+[data-lift]{transition:transform .25s ease,border-color .25s ease}
+[data-lift]:hover{transform:translateY(-6px);border-color:var(--a) !important}
+[data-btn]{transition:transform .2s ease,filter .2s ease}
+[data-btn]:hover{transform:translateY(-2px);filter:brightness(1.08)}
+@keyframes bc-rise{from{opacity:0;transform:translateY(44px)}}
+@keyframes bc-drift{50%{transform:translateY(-10px)}}
+@keyframes bc-slide{to{transform:translateX(-50%)}}
+@keyframes bc-pulse{50%{opacity:.35}}
+@supports (animation-timeline:view()){ [data-rv]{animation:bc-rise linear both;animation-timeline:view();animation-range:entry 0% entry 38%} }
+@media (prefers-reduced-motion:reduce){ [data-home] *,[data-rv],[data-btn]{animation:none !important;transition:none !important} }`, "the home page styles");
+
+  // The price builder's values: every price from the price list (payroll
+  // from the design's own rates, shown for one person).
+  logic = replaceOnce(logic, `payLater: false, payLaterSent: false, review: 0`, `payLater: false, payLaterSent: false, review: 0, hb: {}`, "the price builder state");
+  logic = replaceOnce(logic, `      homeCorePrice: (() => {`, `      ...(() => {
+        const rows = this.state.tiers || __PRICE_ROWS, sel = this.state.hb || {};
+        const core = __minPrice(rows, "ct");
+        const items = [
+          { id: "vat", label: "VAT returns", cat: "vat" },
+          { id: "bk", label: "Bookkeeping", cat: "bk" },
+          { id: "pay", label: "Payroll" },
+          { id: "ma", label: "Management accounts", cat: "ma" }
+        ].map(x => {
+          const n = x.cat ? __minPrice(rows, x.cat) : PAYROLL_BASE + PAYROLL_PER_EMPLOYEE;
+          const on = !!sel[x.id];
+          return {
+            id: x.id, label: x.label, n: n || 0, on,
+            note: x.cat ? (n == null ? "" : "From " + saMoney(n) + " a month") : saMoney(PAYROLL_BASE) + " + " + saMoney(PAYROLL_PER_EMPLOYEE) + " per employee a month",
+            bg: on ? "var(--r)" : "transparent", line: on ? "var(--a)" : "var(--l)", ink: on ? "var(--a)" : "var(--t2)", mark: on ? "Added" : "Add",
+            toggle: () => this.setState(s => ({ hb: { ...(s.hb || {}), [x.id]: !(s.hb || {})[x.id] } }))
+          };
+        });
+        const total = (core || 0) + items.reduce((t, x) => t + (x.on ? x.n : 0), 0);
+        return {
+          hbCore: core == null ? "" : saMoney(core),
+          hbItems: items,
+          hbTotal: saMoney(total),
+          hbNote: sel.pay ? "Payroll shown for one person" : "Add what you need"
+        };
+      })(),
+      homeCorePrice: (() => {`, "the price builder values");
+}
+
 // ── 4. Page shell ─────────────────────────────────────────────────────────
 
 const ORG = {

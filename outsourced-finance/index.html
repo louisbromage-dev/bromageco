@@ -357,9 +357,9 @@ html:not(.sa-ok) [data-sa-dyn] { visibility: hidden; }
 .cc-btn { min-width: 132px; padding: 14px 22px; border-radius: 2px; font: 600 15.5px/1 var(--font-body); cursor: pointer; }
 .cc-primary { border: 1px solid rgb(31, 61, 52); background: rgb(31, 61, 52); color: rgb(255, 255, 255); }
 .cc-primary:hover { background: rgb(20, 43, 36); border-color: rgb(20, 43, 36); }
-.cc-secondary { border: 1px solid rgb(27, 31, 28); background: transparent; color: rgb(27, 31, 28); }
+.cc-secondary { border: 1px solid rgb(27, 31, 28); background: none; color: rgb(27, 31, 28); }
 .cc-secondary:hover { background: rgba(27, 31, 28, 0.05); }
-.cc-btn:focus-visible, .cc-text a:focus-visible, [data-cookie-settings]:focus-visible { outline: rgb(31, 61, 52) solid 2px; outline-offset: 3px; }
+.cc-btn:focus-visible, .cc-text a:focus-visible, [data-cookie-settings]:focus-visible { outline: 2px solid rgb(31, 61, 52); outline-offset: 3px; }
 html.cc-open [data-mobbar] { display: none !important; }
 html.cc-open body { padding-bottom: var(--cc-h,0px) !important; }
 @media (max-width: 620px) {
@@ -417,19 +417,18 @@ html.cc-open body { padding-bottom: var(--cc-h,0px) !important; }
 .p1xcrfm6:hover { background: var(--bg-alt) !important; }
 .pu56o2r:hover { background: rgb(20, 43, 36) !important; }
 .piw6xlt:hover { background: rgba(27, 31, 28, 0.06) !important; }
-.p1oz089f:hover { background: rgb(20, 43, 36) !important; border-color: rgb(20, 43, 36) !important; }
-.pnzar06:hover { background: rgba(27, 31, 28, 0.05) !important; }
 .p1vyj9ns:hover { color: rgb(31, 61, 52) !important; }
-.p1ksttb7:hover { background: rgba(47, 85, 70, 0.14) !important; border-color: rgb(68, 112, 92) !important; }
-.prhgs35:hover { border-color: var(--on-accent) !important; background: rgba(252, 252, 250, 0.08) !important; }
 .p1g5cp8b:hover { color: rgb(68, 112, 92) !important; }
 .ph3c4kf:hover { background: rgba(47, 85, 70, 0.08) !important; }
 .pb8v8x0:hover { background: rgba(47, 85, 70, 0.07) !important; }
 .pqnuf6y:hover { border-color: rgb(68, 112, 92) !important; }
 .p1sr95ca:hover { background: rgb(31, 61, 52) !important; color: var(--on-accent) !important; border-color: rgb(31, 61, 52) !important; }
 .p1168ym4:focus { border-color: rgb(68, 112, 92) !important; }
+.p1oz089f:hover { background: rgb(20, 43, 36) !important; border-color: rgb(20, 43, 36) !important; }
+.p1ksttb7:hover { background: rgba(47, 85, 70, 0.14) !important; border-color: rgb(68, 112, 92) !important; }
 .pp5z3li:hover { background: var(--bg-alt) !important; border-color: var(--border) !important; }
 .p1ldr14k:hover { color: rgb(20, 43, 36) !important; }
+.pnzar06:hover { background: rgba(27, 31, 28, 0.05) !important; }
 .prc1v5p:focus { border-color: rgb(31, 61, 52) !important; box-shadow: rgba(31, 61, 52, 0.25) 0px 0px 0px 2px !important; }
 @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url("/assets/fonts/font-7df5efb254.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
 @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url("/assets/fonts/font-05c0ceae1b.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
@@ -467,7 +466,7 @@ button { font-family: inherit; cursor: pointer; }
 a:not([data-nav]) { color: rgb(31, 61, 52); }
 a:not([data-nav]):hover { color: rgb(20, 43, 36); }
 a[data-nav] { color: buttontext; text-decoration: none; display: inline-block; text-align: center; cursor: pointer; box-sizing: border-box; }
-:focus-visible { outline: rgb(31, 61, 52) solid 2px; outline-offset: 2px; border-radius: 4px; }
+:focus-visible { outline: 2px solid rgb(31, 61, 52); outline-offset: 2px; border-radius: 4px; }
 ::selection { background: rgba(47, 85, 70, 0.2); }
 @media (max-width: 900px) {
   [data-desk] { display: none !important; }
@@ -493,6 +492,31 @@ a[data-nav] { color: buttontext; text-decoration: none; display: inline-block; t
 }
 @media (max-width: 640px) {
   [data-steps3] { grid-template-columns: 1fr !important; }
+}
+[data-home] { --g: #FCFCFA; --s: #FFFFFF; --r: #F3F6F4; --t: #1b1f1c; --t2: #454B47; --m: #5E6661; --l: #E3E8E5; --l2: #B9C6BF; --a: #1f3d34; --oa: #FFFFFF; --bar: #CFE0D5; }
+[data-dk] { --g: #1f3d34; --s: #17312A; --r: #254A3E; --t: #FCFCFA; --t2: #D5E0DA; --m: #A9BDB4; --l: rgba(255,255,255,.14); --l2: rgba(255,255,255,.36); --a: #CFE0D5; --oa: #142b24; --bar: #3A6354; background: var(--g); color: var(--t); box-shadow: 0 0 0 100vmax var(--g); clip-path: inset(0px -100vmax); }
+[data-t] { border-collapse: separate; border-spacing: 0px; }
+[data-lift] { transition: transform 0.25s, border-color 0.25s; }
+[data-lift]:hover { transform: translateY(-6px); border-color: var(--a) !important; }
+[data-btn] { transition: transform 0.2s, filter 0.2s; }
+[data-btn]:hover { transform: translateY(-2px); filter: brightness(1.08); }
+@keyframes bc-rise { 
+  0% { opacity: 0; transform: translateY(44px); }
+}
+@keyframes bc-drift { 
+  50% { transform: translateY(-10px); }
+}
+@keyframes bc-slide { 
+  100% { transform: translateX(-50%); }
+}
+@keyframes bc-pulse { 
+  50% { opacity: 0.35; }
+}
+@supports (animation-timeline:view()) {
+  [data-rv] { animation-duration: auto; animation-timing-function: linear; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: both; animation-play-state: running; animation-name: bc-rise; animation-timeline: view(); animation-range: entry entry 38%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-home] *, [data-rv], [data-btn] { animation: auto ease 0s 1 normal none running none !important; transition: none !important; }
 }
 [data-herotext] > :first-child, [data-satext] > :first-child { font: 600 15px/1.35 var(--font-body) !important; letter-spacing: 0px !important; }
 [data-herotext] h1, [data-satext] h1 { font-size: clamp(40px, 4.9vw, 66px) !important; line-height: 1.08 !important; letter-spacing: -0.02em !important; }
@@ -568,46 +592,46 @@ details[open] > summary [data-plus] { transform: rotate(45deg); }
 </head>
 <body>
 <div id="prerender"><div class="sc-host" data-sc-name="Root"><div style="max-width: 1180px; margin: 0px auto; background: var(--bg);"><div data-nosnippet="" role="region" aria-label="Self Assessment offer" style="background: var(--bg-alt); color: rgb(27, 31, 28); padding: 8px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: center; gap: 12px; border-bottom: 1px solid var(--border);" data-sa-dyn="0">
-  <a data-nav="" href="/tax-return/" class="pqeg4wu" style="font: 500 15.5px/1.45 var(--font-body); color: rgb(27, 31, 28); text-align: center; text-wrap: pretty; text-decoration: underline rgba(27, 31, 28, 0.35); text-underline-offset: 4px;"><span class="sc-interp">Self Assessment 2025/26: £180 if you book by 30 November →</span></a>
-  <button aria-label="Dismiss Self Assessment notice" class="p87zbhn" style="border: 0px; background: transparent; color: rgba(27, 31, 28, 0.75); width: 32px; height: 32px; border-radius: 50%; font: 400 20px/1 var(--font-body); flex: 0 0 auto; cursor: pointer;">×</button></div><div style="position: sticky; top: 0px; z-index: 30; background: color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter: saturate(1.2) blur(10px); border-bottom: 1px solid var(--border);">
+  <a data-nav="" href="/tax-return/" class="pqeg4wu" style="font: 500 15.5px/1.45 var(--font-body); color: rgb(27, 31, 28); text-align: center; text-wrap: pretty; text-decoration: underline rgba(27, 31, 28, 0.35); text-underline-offset: 4px;"><span class="sc-interp">Self Assessment 2025/26: £230 if you book by 31 December →</span></a>
+  <button aria-label="Dismiss Self Assessment notice" class="p87zbhn" style="border: 0px; background: none; color: rgba(27, 31, 28, 0.75); width: 32px; height: 32px; border-radius: 50%; font: 400 20px/1 var(--font-body); flex: 0 0 auto; cursor: pointer;">×</button></div><div style="position: sticky; top: 0px; z-index: 30; background: color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter: saturate(1.2) blur(10px); border-bottom: 1px solid var(--border);">
   <div data-deskbar="" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px clamp(16px, 4vw, 48px);">
-    <a data-nav="" href="/" aria-label="Bromage and Co, home" style="border: 0px; background: transparent; padding: 6px 0px; font: 500 28px / 1 &quot;Cormorant Garamond&quot;, serif; letter-spacing: -0.015em; color: rgb(27, 31, 28); white-space: nowrap; display: inline-flex; align-items: center; gap: 11px;"><span aria-hidden="true" style="width: 34px; height: 34px; border: 1px solid rgb(27, 31, 28); border-radius: 2px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font: 600 19px / 1 &quot;Cormorant Garamond&quot;, serif; color: rgb(27, 31, 28); letter-spacing: -0.02em;">B<span style="color: rgb(111, 143, 124);">C</span></span><span>Bromage<span style="color: rgb(111, 143, 124);">&amp;</span>Co</span></a>
+    <a data-nav="" href="/" aria-label="Bromage and Co, home" style="border: 0px; background: none; padding: 6px 0px; font: 500 28px / 1 &quot;Cormorant Garamond&quot;, serif; letter-spacing: -0.015em; color: rgb(27, 31, 28); white-space: nowrap; display: inline-flex; align-items: center; gap: 11px;"><span aria-hidden="true" style="width: 34px; height: 34px; border: 1px solid rgb(27, 31, 28); border-radius: 2px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font: 600 19px / 1 &quot;Cormorant Garamond&quot;, serif; color: rgb(27, 31, 28); letter-spacing: -0.02em;">B<span style="color: rgb(111, 143, 124);">C</span></span><span>Bromage<span style="color: rgb(111, 143, 124);">&amp;</span>Co</span></a>
     <div data-desk="" data-desknav="" style="display: flex; align-items: center; gap: clamp(22px, 2.2vw, 34px);">
       
         <div style="position: relative; display: flex; align-items: center; gap: 2px;">
-          <a data-nav="" href="/services/" data-navlink="" aria-current="page" style="border: 0px; background: transparent; padding: 10px 0px; font: 500 15px/1 var(--font-body); letter-spacing: 0.01em; white-space: nowrap; color: rgb(31, 61, 52); text-decoration: underline 2px rgb(31, 61, 52); text-underline-offset: 9px;"><span class="sc-interp">Services</span></a>
+          <a data-nav="" href="/services/" data-navlink="" aria-current="page" style="border: 0px; background: none; padding: 10px 0px; font: 500 15px/1 var(--font-body); letter-spacing: 0.01em; white-space: nowrap; color: rgb(31, 61, 52); text-decoration: underline 2px rgb(31, 61, 52); text-underline-offset: 9px;"><span class="sc-interp">Services</span></a>
           
-            <button aria-label="More services" aria-expanded="false" data-navcaret="" style="border: 0px; background: transparent; padding: 10px 2px 10px 5px; display: inline-flex; align-items: center; color: rgb(31, 61, 52);"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" style="display: block; transition: transform 0.15s; transform: none;"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-          
-          
-        </div>
-      
-        <div style="position: relative; display: flex; align-items: center; gap: 2px;">
-          <a data-nav="" href="/advisory/" data-navlink="" style="border: 0px; background: transparent; padding: 10px 0px; font: 500 15px/1 var(--font-body); letter-spacing: 0.01em; white-space: nowrap; color: rgb(27, 31, 28); text-decoration: underline 2px transparent; text-underline-offset: 9px;"><span class="sc-interp">Advisory</span></a>
+            <button aria-label="More services" aria-expanded="false" data-navcaret="" style="border: 0px; background: none; padding: 10px 2px 10px 5px; display: inline-flex; align-items: center; color: rgb(31, 61, 52);"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" style="display: block; transition: transform 0.15s; transform: none;"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
           
           
         </div>
       
         <div style="position: relative; display: flex; align-items: center; gap: 2px;">
-          <a data-nav="" href="/packages/" data-navlink="" style="border: 0px; background: transparent; padding: 10px 0px; font: 500 15px/1 var(--font-body); letter-spacing: 0.01em; white-space: nowrap; color: rgb(27, 31, 28); text-decoration: underline 2px transparent; text-underline-offset: 9px;"><span class="sc-interp">Prices</span></a>
+          <a data-nav="" href="/advisory/" data-navlink="" style="border: 0px; background: none; padding: 10px 0px; font: 500 15px/1 var(--font-body); letter-spacing: 0.01em; white-space: nowrap; color: rgb(27, 31, 28); text-decoration: underline 2px transparent; text-underline-offset: 9px;"><span class="sc-interp">Advisory</span></a>
           
           
         </div>
       
         <div style="position: relative; display: flex; align-items: center; gap: 2px;">
-          <a data-nav="" href="/insights/" data-navlink="" style="border: 0px; background: transparent; padding: 10px 0px; font: 500 15px/1 var(--font-body); letter-spacing: 0.01em; white-space: nowrap; color: rgb(27, 31, 28); text-decoration: underline 2px transparent; text-underline-offset: 9px;"><span class="sc-interp">Insights</span></a>
+          <a data-nav="" href="/packages/" data-navlink="" style="border: 0px; background: none; padding: 10px 0px; font: 500 15px/1 var(--font-body); letter-spacing: 0.01em; white-space: nowrap; color: rgb(27, 31, 28); text-decoration: underline 2px transparent; text-underline-offset: 9px;"><span class="sc-interp">Prices</span></a>
           
           
         </div>
       
         <div style="position: relative; display: flex; align-items: center; gap: 2px;">
-          <a data-nav="" href="/about/" data-navlink="" style="border: 0px; background: transparent; padding: 10px 0px; font: 500 15px/1 var(--font-body); letter-spacing: 0.01em; white-space: nowrap; color: rgb(27, 31, 28); text-decoration: underline 2px transparent; text-underline-offset: 9px;"><span class="sc-interp">About</span></a>
+          <a data-nav="" href="/insights/" data-navlink="" style="border: 0px; background: none; padding: 10px 0px; font: 500 15px/1 var(--font-body); letter-spacing: 0.01em; white-space: nowrap; color: rgb(27, 31, 28); text-decoration: underline 2px transparent; text-underline-offset: 9px;"><span class="sc-interp">Insights</span></a>
           
           
         </div>
       
         <div style="position: relative; display: flex; align-items: center; gap: 2px;">
-          <a data-nav="" href="/contact/" data-navlink="" style="border: 0px; background: transparent; padding: 10px 0px; font: 500 15px/1 var(--font-body); letter-spacing: 0.01em; white-space: nowrap; color: rgb(27, 31, 28); text-decoration: underline 2px transparent; text-underline-offset: 9px;"><span class="sc-interp">Contact</span></a>
+          <a data-nav="" href="/about/" data-navlink="" style="border: 0px; background: none; padding: 10px 0px; font: 500 15px/1 var(--font-body); letter-spacing: 0.01em; white-space: nowrap; color: rgb(27, 31, 28); text-decoration: underline 2px transparent; text-underline-offset: 9px;"><span class="sc-interp">About</span></a>
+          
+          
+        </div>
+      
+        <div style="position: relative; display: flex; align-items: center; gap: 2px;">
+          <a data-nav="" href="/contact/" data-navlink="" style="border: 0px; background: none; padding: 10px 0px; font: 500 15px/1 var(--font-body); letter-spacing: 0.01em; white-space: nowrap; color: rgb(27, 31, 28); text-decoration: underline 2px transparent; text-underline-offset: 9px;"><span class="sc-interp">Contact</span></a>
           
           
         </div>
@@ -616,7 +640,7 @@ details[open] > summary [data-plus] { transform: rotate(45deg); }
     <div data-navactions="" style="display: flex; align-items: center; gap: 22px;">
       <a data-desk="" data-navphone="" href="tel:+447387835746" style="font: 500 15px/1 var(--font-body); letter-spacing: 0.01em; color: rgb(27, 31, 28); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px;"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" style="display: block; flex: 0 0 auto; color: rgb(31, 61, 52);"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"></path></svg>07387 835 746</a>
       <button data-desk="" class="pu56o2r" style="border: 0px; background: rgb(31, 61, 52); color: rgb(255, 255, 255); padding: 14px 22px; font: 600 15px/1 var(--font-body); border-radius: 2px; white-space: nowrap;">Book a call</button>
-      <button data-mob="" aria-expanded="false" class="piw6xlt" style="display: none; border: 1.5px solid rgb(27, 31, 28); background: transparent; color: rgb(27, 31, 28); padding: 12px 20px; border-radius: 2px; font: 600 15px/1 var(--font-body);"><span class="sc-interp">Menu</span></button>
+      <button data-mob="" aria-expanded="false" class="piw6xlt" style="display: none; border: 1.5px solid rgb(27, 31, 28); background: none; color: rgb(27, 31, 28); padding: 12px 20px; border-radius: 2px; font: 600 15px/1 var(--font-body);"><span class="sc-interp">Menu</span></button>
     </div>
   </div>
   </div><div data-mobbar="" style="display: none; position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 50; background: rgb(31, 61, 52); border-radius: 2px; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 4px; padding: 6px; box-shadow: rgba(27, 31, 28, 0.22) 0px 10px 30px;">
@@ -634,7 +658,7 @@ details[open] > summary [data-plus] { transform: rotate(45deg); }
         <div style="position: relative;">
           <a data-nav="" href="/contact/?topic=finance" class="p1oz089f" style="border: 1px solid rgb(31, 61, 52); background: rgb(31, 61, 52); color: var(--on-accent); padding: 15px 28px; font: 600 15.5px/1 var(--font-body); border-radius: 2px; white-space: nowrap;">Book a discovery call</a>
         </div>
-        <button class="p1g5cp8b" style="border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(68, 112, 92); border-image: none; background: transparent; padding: 0px 0px 4px; font: 600 15px/1 var(--font-body); color: rgb(31, 61, 52);">See how it works ↓</button>
+        <button class="p1g5cp8b" style="border-width: 0px 0px 1px; border-style: none none solid; border-color: currentcolor currentcolor rgb(68, 112, 92); border-image: none; background: none; padding: 0px 0px 4px; font: 600 15px/1 var(--font-body); color: rgb(31, 61, 52);">See how it works ↓</button>
       </div>
       <div style="display: flex; gap: 10px; align-items: center; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.74);">
         <span style="width: 22px; height: 1px; background: rgb(68, 112, 92); display: block; flex: 0 0 auto;"></span>Launching August 2027 · early conversations welcome now
@@ -719,7 +743,7 @@ details[open] > summary [data-plus] { transform: rotate(45deg); }
             <div style="display: flex; gap: 12px; align-items: baseline; padding: 10px 0px; border-bottom: 1px solid var(--border-soft); font: 400 15.5px/1.45 var(--font-body);"><span style="font: 500 14px/1.4 var(--font-body); color: rgb(68, 112, 92); flex: 0 0 auto;">·</span><span class="sc-interp">Monthly management accounts</span></div>
           
         </div>
-        <a data-nav="" href="/contact/?topic=finance" class="p1ksttb7" style="margin-top: auto; align-self: flex-start; border: 1.5px solid rgb(27, 31, 28); background: transparent; color: rgb(27, 31, 28); padding: 13px 22px; font: 600 15px/1 var(--font-body); border-radius: 2px; white-space: nowrap;">Discuss Core</a>
+        <a data-nav="" href="/contact/?topic=finance" class="p1ksttb7" style="margin-top: auto; align-self: flex-start; border: 1.5px solid rgb(27, 31, 28); background: none; color: rgb(27, 31, 28); padding: 13px 22px; font: 600 15px/1 var(--font-body); border-radius: 2px; white-space: nowrap;">Discuss Core</a>
       </div>
 
       <div style="position: relative; border: 1px solid rgb(31, 61, 52); border-radius: 2px; background: rgb(31, 61, 52); color: var(--on-accent); padding: 32px 28px 30px; display: flex; flex-direction: column; gap: 18px;">
@@ -764,7 +788,7 @@ details[open] > summary [data-plus] { transform: rotate(45deg); }
             <div style="display: flex; gap: 12px; align-items: baseline; padding: 10px 0px; border-bottom: 1px solid var(--border-soft); font: 400 15.5px/1.45 var(--font-body);"><span style="font: 500 14px/1.4 var(--font-body); color: rgb(68, 112, 92); flex: 0 0 auto;">·</span><span class="sc-interp">Support preparing for investment, sale or acquisition</span></div>
           
         </div>
-        <a data-nav="" href="/contact/?topic=finance" class="p1ksttb7" style="margin-top: auto; align-self: flex-start; border: 1.5px solid rgb(27, 31, 28); background: transparent; color: rgb(27, 31, 28); padding: 13px 22px; font: 600 15px/1 var(--font-body); border-radius: 2px; white-space: nowrap;">Discuss Fractional FD</a>
+        <a data-nav="" href="/contact/?topic=finance" class="p1ksttb7" style="margin-top: auto; align-self: flex-start; border: 1.5px solid rgb(27, 31, 28); background: none; color: rgb(27, 31, 28); padding: 13px 22px; font: 600 15px/1 var(--font-body); border-radius: 2px; white-space: nowrap;">Discuss Fractional FD</a>
       </div>
 
     </div>
@@ -779,7 +803,7 @@ details[open] > summary [data-plus] { transform: rotate(45deg); }
       
         <div style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 26px;">
           <div style="display: flex; align-items: center; gap: 0px;">
-            <span style="width: 11px; height: 11px; border: 1px solid rgb(31, 61, 52); background: transparent; flex: 0 0 auto;"></span>
+            <span style="width: 11px; height: 11px; border: 1px solid rgb(31, 61, 52); background: none; flex: 0 0 auto;"></span>
             <span style="flex: 1 1 auto; height: 1px; background: rgba(27, 31, 28, 0.28);"></span>
           </div>
           <div style="font: 600 13.5px/1 var(--font-body); color: rgb(31, 61, 52); margin-top: 6px;"><span class="sc-interp">EVERY WEEK</span></div>
@@ -881,7 +905,7 @@ details[open] > summary [data-plus] { transform: rotate(45deg); }
     <div style="display: flex; flex-direction: column;">
       
         <div style="border-top: 1px solid var(--border);">
-          <button aria-expanded="true" class="p1vyj9ns" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: transparent; border: 0px; padding: 20px 2px; text-align: left; color: rgb(27, 31, 28); font: 600 21px/1.3 var(--font-heading); letter-spacing: -0.015em;">
+          <button aria-expanded="true" class="p1vyj9ns" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: none; border: 0px; padding: 20px 2px; text-align: left; color: rgb(27, 31, 28); font: 600 21px/1.3 var(--font-heading); letter-spacing: -0.015em;">
             <span class="sc-interp">Do we need to be on Xero?</span>
             <span style="font: 400 18px / 1 ui-monospace, monospace; color: rgb(68, 112, 92);"><span class="sc-interp">–</span></span>
           </button>
@@ -891,7 +915,7 @@ details[open] > summary [data-plus] { transform: rotate(45deg); }
         </div>
       
         <div style="border-top: 1px solid var(--border);">
-          <button aria-expanded="false" class="p1vyj9ns" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: transparent; border: 0px; padding: 20px 2px; text-align: left; color: rgb(27, 31, 28); font: 600 21px/1.3 var(--font-heading); letter-spacing: -0.015em;">
+          <button aria-expanded="false" class="p1vyj9ns" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: none; border: 0px; padding: 20px 2px; text-align: left; color: rgb(27, 31, 28); font: 600 21px/1.3 var(--font-heading); letter-spacing: -0.015em;">
             <span class="sc-interp">What does it cost?</span>
             <span style="font: 400 18px / 1 ui-monospace, monospace; color: rgb(68, 112, 92);"><span class="sc-interp">+</span></span>
           </button>
@@ -899,7 +923,7 @@ details[open] > summary [data-plus] { transform: rotate(45deg); }
         </div>
       
         <div style="border-top: 1px solid var(--border);">
-          <button aria-expanded="false" class="p1vyj9ns" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: transparent; border: 0px; padding: 20px 2px; text-align: left; color: rgb(27, 31, 28); font: 600 21px/1.3 var(--font-heading); letter-spacing: -0.015em;">
+          <button aria-expanded="false" class="p1vyj9ns" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: none; border: 0px; padding: 20px 2px; text-align: left; color: rgb(27, 31, 28); font: 600 21px/1.3 var(--font-heading); letter-spacing: -0.015em;">
             <span class="sc-interp">Is there a minimum term?</span>
             <span style="font: 400 18px / 1 ui-monospace, monospace; color: rgb(68, 112, 92);"><span class="sc-interp">+</span></span>
           </button>
@@ -907,7 +931,7 @@ details[open] > summary [data-plus] { transform: rotate(45deg); }
         </div>
       
         <div style="border-top: 1px solid var(--border);">
-          <button aria-expanded="false" class="p1vyj9ns" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: transparent; border: 0px; padding: 20px 2px; text-align: left; color: rgb(27, 31, 28); font: 600 21px/1.3 var(--font-heading); letter-spacing: -0.015em;">
+          <button aria-expanded="false" class="p1vyj9ns" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: none; border: 0px; padding: 20px 2px; text-align: left; color: rgb(27, 31, 28); font: 600 21px/1.3 var(--font-heading); letter-spacing: -0.015em;">
             <span class="sc-interp">Is year end included?</span>
             <span style="font: 400 18px / 1 ui-monospace, monospace; color: rgb(68, 112, 92);"><span class="sc-interp">+</span></span>
           </button>
@@ -915,7 +939,7 @@ details[open] > summary [data-plus] { transform: rotate(45deg); }
         </div>
       
         <div style="border-top: 1px solid var(--border);">
-          <button aria-expanded="false" class="p1vyj9ns" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: transparent; border: 0px; padding: 20px 2px; text-align: left; color: rgb(27, 31, 28); font: 600 21px/1.3 var(--font-heading); letter-spacing: -0.015em;">
+          <button aria-expanded="false" class="p1vyj9ns" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: none; border: 0px; padding: 20px 2px; text-align: left; color: rgb(27, 31, 28); font: 600 21px/1.3 var(--font-heading); letter-spacing: -0.015em;">
             <span class="sc-interp">Can we move between tiers?</span>
             <span style="font: 400 18px / 1 ui-monospace, monospace; color: rgb(68, 112, 92);"><span class="sc-interp">+</span></span>
           </button>
@@ -942,30 +966,30 @@ details[open] > summary [data-plus] { transform: rotate(45deg); }
   <div style="display: flex; flex-direction: column; gap: 9px;">
     <div style="font: 600 13.5px/1 var(--font-body); color: rgba(27, 31, 28, 0.74);">Pages</div>
     
-      <a data-nav="" href="/services/" class="p1g5cp8b" style="border: 0px; background: transparent; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Services</span></a>
+      <a data-nav="" href="/services/" class="p1g5cp8b" style="border: 0px; background: none; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Services</span></a>
     
-      <a data-nav="" href="/services/company-accounts/" class="p1g5cp8b" style="border: 0px; background: transparent; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Company accounts</span></a>
+      <a data-nav="" href="/services/company-accounts/" class="p1g5cp8b" style="border: 0px; background: none; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Company accounts</span></a>
     
-      <a data-nav="" href="/services/self-assessment/" class="p1g5cp8b" style="border: 0px; background: transparent; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Self assessment</span></a>
+      <a data-nav="" href="/services/self-assessment/" class="p1g5cp8b" style="border: 0px; background: none; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Self assessment</span></a>
     
-      <a data-nav="" href="/services/management-accounts/" class="p1g5cp8b" style="border: 0px; background: transparent; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Management accounts</span></a>
+      <a data-nav="" href="/services/management-accounts/" class="p1g5cp8b" style="border: 0px; background: none; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Management accounts</span></a>
     
-      <a data-nav="" href="/outsourced-finance/" class="p1g5cp8b" style="border: 0px; background: transparent; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Outsourced finance</span></a>
+      <a data-nav="" href="/outsourced-finance/" class="p1g5cp8b" style="border: 0px; background: none; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Outsourced finance</span></a>
     
-      <a data-nav="" href="/advisory/" class="p1g5cp8b" style="border: 0px; background: transparent; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Advisory</span></a>
+      <a data-nav="" href="/advisory/" class="p1g5cp8b" style="border: 0px; background: none; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Advisory</span></a>
     
-      <a data-nav="" href="/packages/" class="p1g5cp8b" style="border: 0px; background: transparent; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Prices</span></a>
+      <a data-nav="" href="/packages/" class="p1g5cp8b" style="border: 0px; background: none; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Prices</span></a>
     
-      <a data-nav="" href="/insights/" class="p1g5cp8b" style="border: 0px; background: transparent; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Insights</span></a>
+      <a data-nav="" href="/insights/" class="p1g5cp8b" style="border: 0px; background: none; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Insights</span></a>
     
-      <a data-nav="" href="/making-tax-digital/" class="p1g5cp8b" style="border: 0px; background: transparent; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Making Tax Digital</span></a>
+      <a data-nav="" href="/making-tax-digital/" class="p1g5cp8b" style="border: 0px; background: none; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Making Tax Digital</span></a>
     
-      <a data-nav="" href="/about/" class="p1g5cp8b" style="border: 0px; background: transparent; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">About</span></a>
+      <a data-nav="" href="/about/" class="p1g5cp8b" style="border: 0px; background: none; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">About</span></a>
     
-      <a data-nav="" href="/contact/" class="p1g5cp8b" style="border: 0px; background: transparent; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Contact</span></a>
+      <a data-nav="" href="/contact/" class="p1g5cp8b" style="border: 0px; background: none; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);"><span class="sc-interp">Contact</span></a>
     
-    <a data-nav="" href="/legal/" class="p1g5cp8b" style="border: 0px; background: transparent; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8); margin-top: 5px;">Legal &amp; privacy</a>
-    <button type="button" data-cookie-settings="" class="p1g5cp8b" style="border: 0px; background: transparent; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);">Cookie settings</button>
+    <a data-nav="" href="/legal/" class="p1g5cp8b" style="border: 0px; background: none; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8); margin-top: 5px;">Legal &amp; privacy</a>
+    <button type="button" data-cookie-settings="" class="p1g5cp8b" style="border: 0px; background: none; padding: 0px; text-align: left; font: 400 14.5px/1.5 var(--font-body); color: rgba(27, 31, 28, 0.8);">Cookie settings</button>
   </div>
   <div style="display: flex; flex-direction: column; gap: 9px;">
     <div style="font: 600 13.5px/1 var(--font-body); color: rgba(27, 31, 28, 0.74);">Get in touch</div>
@@ -996,7 +1020,7 @@ details[open] > summary [data-plus] { transform: rotate(45deg); }
   // The page was pre-rendered for one campaign state. Swap in the parts that
   // differ for today's state before anything is painted, so the price shown
   // is never stale, then honour any banner the visitor has dismissed.
-  var V = {"0":{"november":"\u003cdiv data-nosnippet=\"\" role=\"region\" aria-label=\"Self Assessment offer\" style=\"background: var(--bg-alt); color: rgb(27, 31, 28); padding: 8px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: center; gap: 12px; border-bottom: 1px solid var(--border);\" data-sa-dyn=\"0\">\n  \u003ca data-nav=\"\" href=\"/tax-return/\" class=\"pqeg4wu\" style=\"font: 500 15.5px/1.45 var(--font-body); color: rgb(27, 31, 28); text-align: center; text-wrap: pretty; text-decoration: underline rgba(27, 31, 28, 0.35); text-underline-offset: 4px;\">\u003cspan class=\"sc-interp\">Self Assessment 2025/26: £180 if you book by 30 November →\u003c/span>\u003c/a>\n  \u003cbutton aria-label=\"Dismiss Self Assessment notice\" class=\"p87zbhn\" style=\"border: 0px; background: transparent; color: rgba(27, 31, 28, 0.75); width: 32px; height: 32px; border-radius: 50%; font: 400 20px/1 var(--font-body); flex: 0 0 auto; cursor: pointer;\">×\u003c/button>\u003c/div>","december":"\u003cdiv data-nosnippet=\"\" role=\"region\" aria-label=\"Self Assessment offer\" style=\"background: var(--bg-alt); color: rgb(27, 31, 28); padding: 8px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: center; gap: 12px; border-bottom: 1px solid var(--border);\" data-sa-dyn=\"0\">\n  \u003ca data-nav=\"\" href=\"/tax-return/\" class=\"pqeg4wu\" style=\"font: 500 15.5px/1.45 var(--font-body); color: rgb(27, 31, 28); text-align: center; text-wrap: pretty; text-decoration: underline rgba(27, 31, 28, 0.35); text-underline-offset: 4px;\">\u003cspan class=\"sc-interp\">Self Assessment 2025/26: £230 if you book by 31 December →\u003c/span>\u003c/a>\n  \u003cbutton aria-label=\"Dismiss Self Assessment notice\" class=\"p87zbhn\" style=\"border: 0px; background: transparent; color: rgba(27, 31, 28, 0.75); width: 32px; height: 32px; border-radius: 50%; font: 400 20px/1 var(--font-body); flex: 0 0 auto; cursor: pointer;\">×\u003c/button>\u003c/div>","january":"\u003cdiv data-nosnippet=\"\" role=\"region\" aria-label=\"Self Assessment offer\" style=\"background: var(--bg-alt); color: rgb(27, 31, 28); padding: 8px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: center; gap: 12px; border-bottom: 1px solid var(--border);\" data-sa-dyn=\"0\">\n  \u003ca data-nav=\"\" href=\"/tax-return/\" class=\"pqeg4wu\" style=\"font: 500 15.5px/1.45 var(--font-body); color: rgb(27, 31, 28); text-align: center; text-wrap: pretty; text-decoration: underline rgba(27, 31, 28, 0.35); text-underline-offset: 4px;\">\u003cspan class=\"sc-interp\">Self Assessment 2025/26: £300 if you book by 20 January →\u003c/span>\u003c/a>\n  \u003cbutton aria-label=\"Dismiss Self Assessment notice\" class=\"p87zbhn\" style=\"border: 0px; background: transparent; color: rgba(27, 31, 28, 0.75); width: 32px; height: 32px; border-radius: 50%; font: 400 20px/1 var(--font-body); flex: 0 0 auto; cursor: pointer;\">×\u003c/button>\u003c/div>","closed":"\u003cdiv data-nosnippet=\"\" role=\"region\" aria-label=\"Self Assessment offer\" style=\"background: var(--bg-alt); color: rgb(27, 31, 28); padding: 8px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: center; gap: 12px; border-bottom: 1px solid var(--border);\" data-sa-dyn=\"0\">\n  \u003ca data-nav=\"\" href=\"/tax-return/\" class=\"pqeg4wu\" style=\"font: 500 15.5px/1.45 var(--font-body); color: rgb(27, 31, 28); text-align: center; text-wrap: pretty; text-decoration: underline rgba(27, 31, 28, 0.35); text-underline-offset: 4px;\">\u003cspan class=\"sc-interp\">Online bookings have closed. Call 07387 835 746 to check if we have capacity.\u003c/span>\u003c/a>\n  \u003cbutton aria-label=\"Dismiss Self Assessment notice\" class=\"p87zbhn\" style=\"border: 0px; background: transparent; color: rgba(27, 31, 28, 0.75); width: 32px; height: 32px; border-radius: 50%; font: 400 20px/1 var(--font-body); flex: 0 0 auto; cursor: pointer;\">×\u003c/button>\u003c/div>","over":"\u003cdiv data-nosnippet=\"\" style=\"background: var(--bg-alt); color: rgb(27, 31, 28); padding: 8px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: center; gap: 12px;\" data-sa-dyn=\"0\">\n  \u003cspan style=\"font: 400 15.5px/1.45 var(--font-body); text-align: center; text-wrap: pretty;\">Fileo &amp; Co Accounting is now Bromage &amp; Co. Same accountant, same company number.\u003c/span>\n  \u003cbutton aria-label=\"Dismiss notice\" class=\"p87zbhn\" style=\"border: 0px; background: transparent; color: rgba(27, 31, 28, 0.75); width: 32px; height: 32px; border-radius: 50%; font: 400 20px/1 var(--font-body); flex: 0 0 auto;\">×\u003c/button>\u003c/div>"}}, built = "november";
+  var V = {"0":{"november":"\u003cdiv data-nosnippet=\"\" role=\"region\" aria-label=\"Self Assessment offer\" style=\"background: var(--bg-alt); color: rgb(27, 31, 28); padding: 8px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: center; gap: 12px; border-bottom: 1px solid var(--border);\" data-sa-dyn=\"0\">\n  \u003ca data-nav=\"\" href=\"/tax-return/\" class=\"pqeg4wu\" style=\"font: 500 15.5px/1.45 var(--font-body); color: rgb(27, 31, 28); text-align: center; text-wrap: pretty; text-decoration: underline rgba(27, 31, 28, 0.35); text-underline-offset: 4px;\">\u003cspan class=\"sc-interp\">Self Assessment 2025/26: £180 if you book by 30 November →\u003c/span>\u003c/a>\n  \u003cbutton aria-label=\"Dismiss Self Assessment notice\" class=\"p87zbhn\" style=\"border: 0px; background: none; color: rgba(27, 31, 28, 0.75); width: 32px; height: 32px; border-radius: 50%; font: 400 20px/1 var(--font-body); flex: 0 0 auto; cursor: pointer;\">×\u003c/button>\u003c/div>","december":"\u003cdiv data-nosnippet=\"\" role=\"region\" aria-label=\"Self Assessment offer\" style=\"background: var(--bg-alt); color: rgb(27, 31, 28); padding: 8px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: center; gap: 12px; border-bottom: 1px solid var(--border);\" data-sa-dyn=\"0\">\n  \u003ca data-nav=\"\" href=\"/tax-return/\" class=\"pqeg4wu\" style=\"font: 500 15.5px/1.45 var(--font-body); color: rgb(27, 31, 28); text-align: center; text-wrap: pretty; text-decoration: underline rgba(27, 31, 28, 0.35); text-underline-offset: 4px;\">\u003cspan class=\"sc-interp\">Self Assessment 2025/26: £230 if you book by 31 December →\u003c/span>\u003c/a>\n  \u003cbutton aria-label=\"Dismiss Self Assessment notice\" class=\"p87zbhn\" style=\"border: 0px; background: none; color: rgba(27, 31, 28, 0.75); width: 32px; height: 32px; border-radius: 50%; font: 400 20px/1 var(--font-body); flex: 0 0 auto; cursor: pointer;\">×\u003c/button>\u003c/div>","january":"\u003cdiv data-nosnippet=\"\" role=\"region\" aria-label=\"Self Assessment offer\" style=\"background: var(--bg-alt); color: rgb(27, 31, 28); padding: 8px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: center; gap: 12px; border-bottom: 1px solid var(--border);\" data-sa-dyn=\"0\">\n  \u003ca data-nav=\"\" href=\"/tax-return/\" class=\"pqeg4wu\" style=\"font: 500 15.5px/1.45 var(--font-body); color: rgb(27, 31, 28); text-align: center; text-wrap: pretty; text-decoration: underline rgba(27, 31, 28, 0.35); text-underline-offset: 4px;\">\u003cspan class=\"sc-interp\">Self Assessment 2025/26: £300 if you book by 20 January →\u003c/span>\u003c/a>\n  \u003cbutton aria-label=\"Dismiss Self Assessment notice\" class=\"p87zbhn\" style=\"border: 0px; background: none; color: rgba(27, 31, 28, 0.75); width: 32px; height: 32px; border-radius: 50%; font: 400 20px/1 var(--font-body); flex: 0 0 auto; cursor: pointer;\">×\u003c/button>\u003c/div>","closed":"\u003cdiv data-nosnippet=\"\" role=\"region\" aria-label=\"Self Assessment offer\" style=\"background: var(--bg-alt); color: rgb(27, 31, 28); padding: 8px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: center; gap: 12px; border-bottom: 1px solid var(--border);\" data-sa-dyn=\"0\">\n  \u003ca data-nav=\"\" href=\"/tax-return/\" class=\"pqeg4wu\" style=\"font: 500 15.5px/1.45 var(--font-body); color: rgb(27, 31, 28); text-align: center; text-wrap: pretty; text-decoration: underline rgba(27, 31, 28, 0.35); text-underline-offset: 4px;\">\u003cspan class=\"sc-interp\">Online bookings have closed. Call 07387 835 746 to check if we have capacity.\u003c/span>\u003c/a>\n  \u003cbutton aria-label=\"Dismiss Self Assessment notice\" class=\"p87zbhn\" style=\"border: 0px; background: none; color: rgba(27, 31, 28, 0.75); width: 32px; height: 32px; border-radius: 50%; font: 400 20px/1 var(--font-body); flex: 0 0 auto; cursor: pointer;\">×\u003c/button>\u003c/div>","over":"\u003cdiv data-nosnippet=\"\" style=\"background: var(--bg-alt); color: rgb(27, 31, 28); padding: 8px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: center; gap: 12px;\" data-sa-dyn=\"0\">\n  \u003cspan style=\"font: 400 15.5px/1.45 var(--font-body); text-align: center; text-wrap: pretty;\">Fileo &amp; Co Accounting is now Bromage &amp; Co. Same accountant, same company number.\u003c/span>\n  \u003cbutton aria-label=\"Dismiss notice\" class=\"p87zbhn\" style=\"border: 0px; background: none; color: rgba(27, 31, 28, 0.75); width: 32px; height: 32px; border-radius: 50%; font: 400 20px/1 var(--font-body); flex: 0 0 auto;\">×\u003c/button>\u003c/div>"}}, built = "december";
   var st = saCampaignState().key, pre = document.getElementById("prerender");
   if (st !== built) {
     var nodes = pre.querySelectorAll("[data-sa-dyn]");
@@ -1315,6 +1339,19 @@ a[data-nav]{color:ButtonText;text-decoration:none;display:inline-block;text-alig
 @media (max-width:1100px){ [data-refband]{grid-template-columns:1fr !important} }
 @media (max-width:820px){ [data-creds]{grid-template-columns:1fr !important} [data-creds] > div{border-bottom:1px solid var(--border-soft);padding:16px 0 !important;flex-direction:row !important;justify-content:space-between;align-items:baseline;gap:16px !important} [data-creds] > div:last-child{border-bottom:0} }
 @media (max-width:640px){ [data-steps3]{grid-template-columns:1fr !important} }
+[data-home]{--g:#FCFCFA;--s:#FFFFFF;--r:#F3F6F4;--t:#1b1f1c;--t2:#454B47;--m:#5E6661;--l:#E3E8E5;--l2:#B9C6BF;--a:#1f3d34;--oa:#FFFFFF;--bar:#CFE0D5}
+[data-dk]{--g:#1f3d34;--s:#17312A;--r:#254A3E;--t:#FCFCFA;--t2:#D5E0DA;--m:#A9BDB4;--l:rgba(255,255,255,.14);--l2:rgba(255,255,255,.36);--a:#CFE0D5;--oa:#142b24;--bar:#3A6354;background:var(--g);color:var(--t);box-shadow:0 0 0 100vmax var(--g);clip-path:inset(0 -100vmax)}
+[data-t]{border-collapse:separate;border-spacing:0}
+[data-lift]{transition:transform .25s ease,border-color .25s ease}
+[data-lift]:hover{transform:translateY(-6px);border-color:var(--a) !important}
+[data-btn]{transition:transform .2s ease,filter .2s ease}
+[data-btn]:hover{transform:translateY(-2px);filter:brightness(1.08)}
+@keyframes bc-rise{from{opacity:0;transform:translateY(44px)}}
+@keyframes bc-drift{50%{transform:translateY(-10px)}}
+@keyframes bc-slide{to{transform:translateX(-50%)}}
+@keyframes bc-pulse{50%{opacity:.35}}
+@supports (animation-timeline:view()){ [data-rv]{animation:bc-rise linear both;animation-timeline:view();animation-range:entry 0% entry 38%} }
+@media (prefers-reduced-motion:reduce){ [data-home] *,[data-rv],[data-btn]{animation:none !important;transition:none !important} }
 /* One hero style for the home and tax return pages: the eyebrow, headline,
    sub-line, spacing and text width match. */
 [data-herotext] > :first-child,[data-satext] > :first-child{font:600 15px/1.35 var(--font-body) !important;letter-spacing:0 !important}
@@ -1414,170 +1451,167 @@ details > summary{list-style:none} details > summary::-webkit-details-marker{dis
 
 <!-- ══ HOME ══ -->
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
-<div>
-  <div style="background:var(--bg);color:#1b1f1c;padding:clamp(56px,8vw,112px) clamp(20px,4.6vw,48px) 0">
-    <div style="display:flex;flex-direction:column;gap:clamp(44px,5vw,64px)">
-      <div data-hero="" style="position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;box-sizing:border-box;min-height:clamp(560px,46vw,700px);margin:calc(-1 * clamp(56px,8vw,112px)) calc(-1 * clamp(20px,4.6vw,48px)) 0;padding:clamp(56px,6vw,96px) clamp(20px,4.6vw,48px)">
-      <img data-heroimg="" src="/assets/img/hero-eb51371fa8.webp" alt="" width="1470" height="980" fetchpriority="high" style="position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:72% 50%;display:block">
-      <div data-herofade="" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 95%,transparent) 44%,color-mix(in srgb,var(--bg) 66%,transparent) 56%,color-mix(in srgb,var(--bg) 12%,transparent) 76%)"></div>
-      <div data-herotext="" style="display:flex;flex-direction:column;gap:28px;min-width:0;max-width:min(660px,56%)">
-        <p style="margin:0;font:600 clamp(18px,1.9vw,21px)/1.3 var(--font-body);color:#1f3d34">Chartered Management Accountant in Fleet, Hampshire</p>
-        <h1 style="margin:0;font:500 clamp(40px,4.9vw,66px)/1.1 var(--font-heading);letter-spacing:-.02em;color:#1b1f1c;text-wrap:balance">Accounts and tax for limited companies.</h1>
-        <p style="margin:0;font:400 clamp(18px,1.6vw,21px)/1.6 var(--font-body);color:rgba(27,31,28,.8);max-width:46ch;text-wrap:pretty">Year-end accounts, corporation tax, VAT and payroll, for a fixed monthly fee.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
-          <a data-nav="" href="/contact/" sc-camel-on-click="{{ goContact }}" style="border:1px solid #1f3d34;background:#1f3d34;color:#fff;padding:20px 32px;font:600 17px/1 var(--font-body);border-radius:2px;white-space:nowrap" style-hover="background:#142b24;border-color:#142b24">Book a free call</a>
-          <a data-nav="" href="/packages/" sc-camel-on-click="{{ goPackage }}" style="border:1px solid #1b1f1c;background:transparent;color:#1b1f1c;padding:20px 30px;font:600 17px/1 var(--font-body);border-radius:2px;white-space:nowrap" style-hover="background:rgba(27,31,28,.05)">See monthly prices</a>
+<div data-home="" style="background:var(--g);color:var(--t);font-family:var(--font-body)">
+
+  <div data-dk="" style="position:relative">
+    <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><div style="position:absolute;right:2%;top:14%;width:min(680px,88%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a) 20%,transparent),transparent 62%)"></div></div>
+    <div style="position:relative;padding:clamp(56px,8vw,104px) clamp(20px,4.6vw,48px) clamp(48px,6vw,80px)">
+      <p style="margin:0 0 24px;font:600 15px/1.35 var(--font-body);color:var(--a);display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:var(--a);flex:none;animation:bc-pulse 2.4s ease-in-out infinite"></span>Chartered Management Accountant in Fleet, Hampshire</p>
+      <h1 style="margin:0;font:500 clamp(44px,8.2vw,104px)/1 var(--font-heading);letter-spacing:-.02em;text-wrap:balance">Accounts and tax for <span style="font-style:italic;color:var(--a)">limited companies.</span></h1>
+      <div style="margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+        <div style="display:flex;flex-direction:column;gap:28px">
+          <p style="margin:0;font:400 clamp(17px,1.5vw,20px)/1.6 var(--font-body);color:var(--t2);text-wrap:pretty;max-width:30em">Year-end accounts, corporation tax, VAT and payroll, for a fixed monthly fee.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a data-nav="" data-btn="" href="/contact/" sc-camel-on-click="{{ goContact }}" style="background:var(--a);color:var(--oa);border:1px solid var(--a);text-decoration:none;font:600 17px/1 var(--font-body);padding:20px 30px;border-radius:999px;white-space:nowrap">Book a free call</a>
+            <a data-nav="" data-btn="" href="/packages/" sc-camel-on-click="{{ goPackage }}" style="background:transparent;color:var(--t);border:1px solid var(--l2);text-decoration:none;font:600 17px/1 var(--font-body);padding:20px 30px;border-radius:999px;white-space:nowrap">See monthly prices</a>
+          </div>
+          <a data-nav="" href="/advisory/" sc-camel-on-click="{{ goAdvisory }}" style="align-self:flex-start;text-align:left;font:400 15px/1.5 var(--font-body);color:var(--m);text-decoration:underline;text-underline-offset:4px">Buying, selling or valuing a business? Advisory →</a>
         </div>
-        <a data-nav="" href="/advisory/" sc-camel-on-click="{{ goAdvisory }}" style="align-self:flex-start;margin-top:12px;border:0;background:transparent;padding:2px 0;text-align:left;font:400 15px/1.5 var(--font-body);color:rgba(27,31,28,.74);text-decoration:underline;text-decoration-color:rgba(27,31,28,.3);text-underline-offset:4px" style-hover="color:#1f3d34;text-decoration-color:#1f3d34">Buying, selling or valuing a business? Advisory →</a>
-      </div>
-    </div>
-      <div data-stack="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,3.6vw,48px);align-items:stretch">
-      <sc-if value="{{ saShowCard }}" hint-placeholder-val="{{ false }}">
-        <div aria-label="Self Assessment 2025/26 offer" role="region" style="background:var(--surface);border:2px solid #1f3d34;border-radius:0;padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;gap:12px">
-          <div style="font:600 14px/1.2 var(--font-body);color:#1f3d34">Self Assessment 2025/26</div>
-          <div style="font:600 clamp(30px,3.4vw,46px)/1.05 var(--font-heading);letter-spacing:-.015em;color:#1b1f1c;text-wrap:balance">{{ sa.cardHeading }}</div>
-          <p style="margin:0;font:400 16.5px/1.5 var(--font-body);color:rgba(27,31,28,.8);text-wrap:pretty">{{ sa.cardLine }}</p>
-          <sc-if value="{{ sa.hasNext }}" hint-placeholder-val="{{ true }}">
-            <div style="font:500 14.5px/1.4 var(--font-body);color:rgba(27,31,28,.72)">{{ sa.nextLine }}</div>
-          </sc-if>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-top:auto;padding-top:18px;border-top:1px solid rgba(27,31,28,.12)">
-            <a data-nav="" href="/tax-return/" sc-camel-on-click="{{ goTaxReturn }}" style="border:1px solid #1f3d34;background:#1f3d34;color:#fff;padding:18px 28px;font:600 16.5px/1 var(--font-body);border-radius:2px;white-space:nowrap;cursor:pointer;padding:16px 24px;font-size:16px" style-hover="background:#142b24;border-color:#142b24">{{ sa.cardBook }}</a>
-            <span style="font:400 14.5px/1.4 var(--font-body);color:rgba(27,31,28,.72)">{{ sa.countdown }}</span>
+        <div aria-hidden="true" style="background:var(--s);border:1px solid var(--l);border-radius:22px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:22px;animation:bc-drift 7s ease-in-out infinite">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+            <div><div style="font:500 13px/1.3 var(--font-body);color:var(--m)">Monthly management pack</div><div style="font:500 27px/1.15 var(--font-heading)">November, at a glance</div></div>
+            <span style="font:500 12px/1 var(--font-body);color:var(--t2);border:1px solid var(--l2);border-radius:999px;padding:8px 12px;white-space:nowrap">Sample figures</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+            <div style="background:var(--r);border-radius:14px;padding:14px"><div style="font:500 12px/1.3 var(--font-body);color:var(--m)">Revenue</div><div style="font:600 26px/1.2 var(--font-body);">£48.2k</div></div><div style="background:var(--r);border-radius:14px;padding:14px"><div style="font:500 12px/1.3 var(--font-body);color:var(--m)">Gross margin</div><div style="font:600 26px/1.2 var(--font-body);">41%</div></div><div style="background:var(--r);border-radius:14px;padding:14px"><div style="font:500 12px/1.3 var(--font-body);color:var(--m)">Cash in bank</div><div style="font:600 26px/1.2 var(--font-body);color:var(--a)">£62k</div></div>
+          </div>
+          <div style="height:150px;display:flex;align-items:flex-end;gap:12px;border-bottom:1px solid var(--l);padding:0 4px"><div style="flex:1;height:46%;background:var(--bar);border-radius:8px 8px 0 0"></div><div style="flex:1;height:58%;background:var(--bar);border-radius:8px 8px 0 0"></div><div style="flex:1;height:52%;background:var(--bar);border-radius:8px 8px 0 0"></div><div style="flex:1;height:70%;background:var(--bar);border-radius:8px 8px 0 0"></div><div style="flex:1;height:64%;background:var(--bar);border-radius:8px 8px 0 0"></div><div style="flex:1;height:88%;background:var(--a);border-radius:8px 8px 0 0"></div></div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <div style="flex:1 1 200px;background:var(--r);border-radius:14px;padding:14px 16px;font:500 14px/1.45 var(--font-body);color:var(--t2)"><span style="color:var(--a);font-weight:600">VAT return filed.</span> Nothing more to do this quarter.</div>
+            <div style="flex:1 1 200px;background:var(--r);border-radius:14px;padding:14px 16px;font:500 14px/1.45 var(--font-body);color:var(--t2)"><span style="color:var(--t);font-weight:600">Next deadline: 31 January.</span> Already in hand.</div>
           </div>
         </div>
-      </sc-if>
-      <nav aria-label="Services" style="display:flex;flex-direction:column;border-top:2px solid #1f3d34;min-width:0">
-        <div style="font:600 14px/1.2 var(--font-body);color:#1f3d34;padding:clamp(22px,2.4vw,30px) 0 8px">Services</div>
-        <sc-for list="{{ heroServices }}" as="h" hint-placeholder-count="5">
-          <a data-nav="" href="{{ h.href }}" sc-camel-on-click="{{ h.go }}" style="border:0;border-bottom:1px solid var(--border);background:transparent;padding:15px 0;display:flex;justify-content:space-between;align-items:baseline;gap:16px;text-align:left;color:#1b1f1c" style-hover="color:#1f3d34">
-            <span style="font:500 clamp(22px,2vw,25px)/1.2 var(--font-heading);letter-spacing:-.01em">{{ h.label }}</span>
-            <span style="font:500 18px/1 var(--font-body);color:#1f3d34">→</span>
-          </a>
-        </sc-for>
-      </nav>
+      </div>
     </div>
-    </div>
-    <div aria-label="Credentials" data-creds="" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;margin-top:clamp(56px,7vw,96px);border-top:1px solid #1b1f1c;border-bottom:1px solid var(--border)">
-      <div style="padding:22px 0 24px;display:flex;flex-direction:column;gap:7px">
-        <span style="font:500 13.5px/1 var(--font-body);color:rgba(27,31,28,.66)">Chartered</span>
-        <span style="font:600 15.5px/1.35 var(--font-body);color:#1b1f1c;text-wrap:balance">CIMA practising certificate</span>
-      </div>
-      <div style="padding:22px 0 24px;display:flex;flex-direction:column;gap:7px">
-        <span style="font:500 13.5px/1 var(--font-body);color:rgba(27,31,28,.66)">Software</span>
-        <span style="font:600 15.5px/1.35 var(--font-body);color:#1b1f1c;text-wrap:balance">Xero certified advisor</span>
-      </div>
-      <div style="padding:22px 0 24px;display:flex;flex-direction:column;gap:7px">
-        <span style="font:500 13.5px/1 var(--font-body);color:rgba(27,31,28,.66)">Data protection</span>
-        <span style="font:600 15.5px/1.35 var(--font-body);color:#1b1f1c;text-wrap:balance">ICO registered ZC197639</span>
-      </div>
-      <div style="padding:22px 0 24px;display:flex;flex-direction:column;gap:7px">
-        <span style="font:500 13.5px/1 var(--font-body);color:rgba(27,31,28,.66)">Cover</span>
-        <span style="font:600 15.5px/1.35 var(--font-body);color:#1b1f1c;text-wrap:balance">Professional indemnity insured</span>
-      </div>
-      <div style="padding:22px 0 24px;display:flex;flex-direction:column;gap:7px">
-        <span style="font:500 13.5px/1 var(--font-body);color:rgba(27,31,28,.66)">Regulation</span>
-        <span style="font:600 15.5px/1.35 var(--font-body);color:#1b1f1c;text-wrap:balance">AML supervised by CIMA</span>
-      </div>
+    <div aria-label="Accreditations" style="position:relative;border-top:1px solid var(--l);overflow:hidden;padding:22px 0;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)">
+      <div style="display:flex;width:max-content;animation:bc-slide 38s linear infinite"><div style="display:flex"><span style="font:600 14px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--m);padding:0 28px;white-space:nowrap">CIMA practising certificate <span aria-hidden="true" style="color:var(--a);padding-left:52px">/</span></span><span style="font:600 14px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--m);padding:0 28px;white-space:nowrap">Xero certified advisor <span aria-hidden="true" style="color:var(--a);padding-left:52px">/</span></span><span style="font:600 14px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--m);padding:0 28px;white-space:nowrap">ICO registered ZC197639 <span aria-hidden="true" style="color:var(--a);padding-left:52px">/</span></span><span style="font:600 14px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--m);padding:0 28px;white-space:nowrap">Professional indemnity insured <span aria-hidden="true" style="color:var(--a);padding-left:52px">/</span></span><span style="font:600 14px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--m);padding:0 28px;white-space:nowrap">AML supervised by CIMA <span aria-hidden="true" style="color:var(--a);padding-left:52px">/</span></span></div><div aria-hidden="true" style="display:flex"><span style="font:600 14px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--m);padding:0 28px;white-space:nowrap">CIMA practising certificate <span aria-hidden="true" style="color:var(--a);padding-left:52px">/</span></span><span style="font:600 14px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--m);padding:0 28px;white-space:nowrap">Xero certified advisor <span aria-hidden="true" style="color:var(--a);padding-left:52px">/</span></span><span style="font:600 14px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--m);padding:0 28px;white-space:nowrap">ICO registered ZC197639 <span aria-hidden="true" style="color:var(--a);padding-left:52px">/</span></span><span style="font:600 14px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--m);padding:0 28px;white-space:nowrap">Professional indemnity insured <span aria-hidden="true" style="color:var(--a);padding-left:52px">/</span></span><span style="font:600 14px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--m);padding:0 28px;white-space:nowrap">AML supervised by CIMA <span aria-hidden="true" style="color:var(--a);padding-left:52px">/</span></span></div></div>
     </div>
   </div>
 
-  <div data-home="switch" style="background:var(--bg-alt);padding:clamp(56px,7vw,96px) clamp(20px,4.6vw,48px)">
-    <div style="display:flex;flex-direction:column;gap:clamp(24px,3vw,36px);max-width:980px">
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <h2 style="margin:0;font:600 clamp(30px,3.6vw,42px)/1.1 var(--font-heading);letter-spacing:-.015em;color:#1b1f1c;text-wrap:balance">Most businesses don't change accountant because of tax.</h2>
-        <p style="margin:0;font:400 clamp(17px,1.5vw,19px)/1.6 var(--font-body);color:rgba(27,31,28,.8);max-width:62ch;text-wrap:pretty">They change because communication is poor, advice comes too late, and they only hear from their accountant once a year. Here's what working with us looks like instead.</p>
-      </div>
-      <table data-switch="" style="width:100%;border-collapse:collapse;table-layout:fixed">
-        <thead><tr>
-          <th scope="col" style="text-align:left;vertical-align:bottom;padding:0 0 12px;font:600 14px/1.35 var(--font-body);border-bottom:2px solid #1f3d34;color:rgba(27,31,28,.74);padding-right:clamp(16px,3vw,40px)">What clients tell us they had</th>
-          <th scope="col" style="text-align:left;vertical-align:bottom;padding:0 0 12px;font:600 14px/1.35 var(--font-body);border-bottom:2px solid #1f3d34;color:#1f3d34">What you get here</th>
-        </tr></thead>
-        <tbody>
-          <tr><td style="vertical-align:top;padding:14px 0;border-bottom:1px solid var(--border);font:400 16px/1.5 var(--font-body);color:rgba(27,31,28,.74);padding-right:clamp(16px,3vw,40px)">Emails that sit for a week</td><td style="vertical-align:top;padding:14px 0;border-bottom:1px solid var(--border);font:400 16px/1.5 var(--font-body);color:#1b1f1c;font-weight:500">A reply within one working day</td></tr>
-          <tr><td style="vertical-align:top;padding:14px 0;border-bottom:1px solid var(--border);font:400 16px/1.5 var(--font-body);color:rgba(27,31,28,.74);padding-right:clamp(16px,3vw,40px)">Accounts finished months after year end</td><td style="vertical-align:top;padding:14px 0;border-bottom:1px solid var(--border);font:400 16px/1.5 var(--font-body);color:#1b1f1c;font-weight:500">Accounts prepared early, while there's still time to act on them</td></tr>
-          <tr><td style="vertical-align:top;padding:14px 0;border-bottom:1px solid var(--border);font:400 16px/1.5 var(--font-body);color:rgba(27,31,28,.74);padding-right:clamp(16px,3vw,40px)">A fee that grew with every question</td><td style="vertical-align:top;padding:14px 0;border-bottom:1px solid var(--border);font:400 16px/1.5 var(--font-body);color:#1b1f1c;font-weight:500">One fixed monthly fee. Questions are never billed</td></tr>
-          <tr><td style="vertical-align:top;padding:14px 0;border-bottom:1px solid var(--border);font:400 16px/1.5 var(--font-body);color:rgba(27,31,28,.74);padding-right:clamp(16px,3vw,40px)">Only hearing from them at year end</td><td style="vertical-align:top;padding:14px 0;border-bottom:1px solid var(--border);font:400 16px/1.5 var(--font-body);color:#1b1f1c;font-weight:500">A pre-year-end tax review, and a call when something changes</td></tr>
-          <tr><td style="vertical-align:top;padding:14px 0;border-bottom:1px solid var(--border);font:400 16px/1.5 var(--font-body);color:rgba(27,31,28,.74);padding-right:clamp(16px,3vw,40px)">Numbers filed, never explained</td><td style="vertical-align:top;padding:14px 0;border-bottom:1px solid var(--border);font:400 16px/1.5 var(--font-body);color:#1b1f1c;font-weight:500">A walkthrough before anything is filed</td></tr>
-        </tbody>
-      </table>
-      <p style="margin:-8px 0 0;font:400 14.5px/1.6 var(--font-body);color:rgba(27,31,28,.74);max-width:72ch;text-wrap:pretty">Switching takes one call. We contact your old accountant, set up our authority with HMRC and Companies House, and map your next deadline. Mid-year is fine.</p>
-      <div><a data-nav="" href="/contact/" sc-camel-on-click="{{ goContact }}" style="border:1px solid #1f3d34;background:#1f3d34;color:#fff;padding:18px 28px;font:600 16px/1 var(--font-body);border-radius:2px;white-space:nowrap;cursor:pointer" style-hover="background:#142b24;border-color:#142b24">Book a free switching call</a></div>
-    </div>
-  </div>
-  <div data-home="packages" style="padding:clamp(56px,7vw,96px) clamp(20px,4.6vw,48px);border-bottom:1px solid var(--border)">
-    <div data-pkgs="" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:start">
-      <div style="display:flex;flex-direction:column;gap:18px">
-        <h2 style="margin:0;font:600 clamp(30px,3.6vw,42px)/1.1 var(--font-heading);letter-spacing:-.015em;color:#1b1f1c;text-wrap:balance">Everything a limited company needs, for one monthly fee.</h2>
-        <p style="margin:0;font:400 clamp(17px,1.5vw,19px)/1.6 var(--font-body);color:rgba(27,31,28,.8);max-width:62ch;text-wrap:pretty">Pick what fits now and change it as the business grows. Every price is published.</p>
-        <p style="margin:6px 0 0;padding:20px 22px;background:var(--surface);border:1px solid var(--border);border-left:3px solid #1f3d34;font:400 17px/1.6 var(--font-body);color:#1b1f1c;text-wrap:pretty"><strong style="font-weight:600">{{ homeCorePrice }}</strong>: annual accounts, CT600, Companies House filing, pre-year-end tax review and a walkthrough call.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
-          <a data-nav="" href="/packages/" sc-camel-on-click="{{ goPackage }}" style="border:1px solid #1f3d34;background:#1f3d34;color:#fff;padding:18px 28px;font:600 16px/1 var(--font-body);border-radius:2px;white-space:nowrap;cursor:pointer" style-hover="background:#142b24;border-color:#142b24">Build your package</a>
-          <a data-nav="" href="/contact/" sc-camel-on-click="{{ goContact }}" style="border:1px solid #1b1f1c;background:transparent;color:#1b1f1c;padding:18px 28px;font:600 16px/1 var(--font-body);border-radius:2px;white-space:nowrap;cursor:pointer" style-hover="background:rgba(47,85,70,.14);border-color:#44705c">Book a free call</a>
+  <sc-if value="{{ saShowCard }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:clamp(56px,7vw,96px) clamp(20px,4.6vw,48px) 0">
+      <div data-rv="" aria-label="Self Assessment 2025/26 offer" role="region" style="background:var(--s);border:1px solid var(--a);border-radius:26px;padding:clamp(26px,3.4vw,44px);display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;justify-content:space-between">
+        <div style="flex:999 1 400px;display:flex;flex-direction:column;gap:12px">
+          <div style="font:600 14px/1.3 var(--font-body);color:var(--a)">Self Assessment 2025/26</div>
+          <div style="font:500 clamp(34px,4.6vw,58px)/1.05 var(--font-heading);letter-spacing:-.015em;text-wrap:balance">{{ sa.cardHeading }}</div>
+          <p style="margin:0;font:400 17px/1.55 var(--font-body);color:var(--t2);text-wrap:pretty">{{ sa.cardLine }}</p>
+          <sc-if value="{{ sa.hasNext }}" hint-placeholder-val="{{ true }}">
+            <div style="font:500 14.5px/1.4 var(--font-body);color:var(--m)">{{ sa.nextLine }}</div>
+          </sc-if>
+        </div>
+        <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+          <a data-nav="" data-btn="" href="/tax-return/" sc-camel-on-click="{{ goTaxReturn }}" style="background:var(--a);color:var(--oa);border:1px solid var(--a);text-decoration:none;font:600 17px/1 var(--font-body);padding:20px 30px;border-radius:999px;white-space:nowrap">{{ sa.cardBook }}</a>
+          <span style="font:400 14.5px/1.4 var(--font-body);color:var(--m)">{{ sa.countdown }}</span>
         </div>
       </div>
-      <div style="display:flex;flex-direction:column;border-top:2px solid #1f3d34">
-        <div style="font:600 14px/1.2 var(--font-body);color:#1f3d34;padding:20px 0 6px">Add when you need them</div>
-        <sc-for list="{{ homeAddons }}" as="x" hint-placeholder-count="4">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 0;border-bottom:1px solid var(--border)"><span style="font:600 21px/1.25 var(--font-heading);letter-spacing:-.005em;color:#1b1f1c">{{ x.label }}</span><span style="font:500 15px/1.4 var(--font-body);color:rgba(27,31,28,.8);text-align:right">{{ x.price }}</span></div>
-        </sc-for>
-      </div>
+    </div>
+  </sc-if>
+
+  <div style="padding:clamp(64px,8vw,120px) clamp(20px,4.6vw,48px)">
+    <h2 data-rv="" style="margin:0;font:500 clamp(34px,4.8vw,62px)/1.06 var(--font-heading);letter-spacing:-.015em;text-wrap:balance;max-width:14em">Most businesses don't change accountant because of <span style="font-style:italic;color:var(--a)">tax.</span></h2>
+    <p data-rv="" style="margin:0;font:400 clamp(17px,1.5vw,20px)/1.6 var(--font-body);color:var(--t2);text-wrap:pretty;margin-top:24px;max-width:36em">They change because communication is poor, advice comes too late, and they only hear from their accountant once a year. Here's what working with us looks like instead.</p>
+    <div data-rv="" style="margin-top:clamp(32px,4vw,52px);background:var(--s);border:1px solid var(--l);border-radius:22px;padding:clamp(8px,2vw,24px) clamp(18px,3vw,36px)">
+      <table data-t="" style="width:100%;table-layout:fixed">
+        <thead><tr>
+          <th scope="col" style="width:44%;text-align:left;vertical-align:bottom;font:600 14px/1.35 var(--font-body);padding:18px 16px 14px 0;border-bottom:1px solid var(--l2);color:var(--m)">What clients tell us they had</th>
+          <th scope="col" style="width:56%;text-align:left;vertical-align:bottom;font:600 14px/1.35 var(--font-body);padding:18px 0 14px;border-bottom:1px solid var(--a);color:var(--a)">What you get here</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="vertical-align:top;padding:18px 16px 18px 0;border-bottom:1px solid var(--l);font:400 16px/1.5 var(--font-body);color:var(--m)">Emails that sit for a week</td><td style="vertical-align:top;padding:18px 0;border-bottom:1px solid var(--l);font:600 clamp(16.5px,1.6vw,20px)/1.4 var(--font-body);color:var(--t)">A reply within one working day</td></tr>
+          <tr><td style="vertical-align:top;padding:18px 16px 18px 0;border-bottom:1px solid var(--l);font:400 16px/1.5 var(--font-body);color:var(--m)">Accounts finished months after year end</td><td style="vertical-align:top;padding:18px 0;border-bottom:1px solid var(--l);font:600 clamp(16.5px,1.6vw,20px)/1.4 var(--font-body);color:var(--t)">Accounts prepared early, while there's still time to act on them</td></tr>
+          <tr><td style="vertical-align:top;padding:18px 16px 18px 0;border-bottom:1px solid var(--l);font:400 16px/1.5 var(--font-body);color:var(--m)">A fee that grew with every question</td><td style="vertical-align:top;padding:18px 0;border-bottom:1px solid var(--l);font:600 clamp(16.5px,1.6vw,20px)/1.4 var(--font-body);color:var(--t)">One fixed monthly fee. Questions are never billed</td></tr>
+          <tr><td style="vertical-align:top;padding:18px 16px 18px 0;border-bottom:1px solid var(--l);font:400 16px/1.5 var(--font-body);color:var(--m)">Only hearing from them at year end</td><td style="vertical-align:top;padding:18px 0;border-bottom:1px solid var(--l);font:600 clamp(16.5px,1.6vw,20px)/1.4 var(--font-body);color:var(--t)">A pre-year-end tax review, and a call when something changes</td></tr>
+          <tr><td style="vertical-align:top;padding:18px 16px 18px 0;border-bottom:0;font:400 16px/1.5 var(--font-body);color:var(--m)">Numbers filed, never explained</td><td style="vertical-align:top;padding:18px 0;border-bottom:0;font:600 clamp(16.5px,1.6vw,20px)/1.4 var(--font-body);color:var(--t)">A walkthrough before anything is filed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-rv="" style="margin-top:28px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between">
+      <p style="margin:0;flex:999 1 400px;font:400 15.5px/1.6 var(--font-body);color:var(--m);max-width:46em;text-wrap:pretty">Switching takes one call. We contact your old accountant, set up our authority with HMRC and Companies House, and map your next deadline. Mid-year is fine.</p>
+      <a data-nav="" data-btn="" href="/contact/" sc-camel-on-click="{{ goContact }}" style="background:var(--a);color:var(--oa);border:1px solid var(--a);text-decoration:none;font:600 17px/1 var(--font-body);padding:20px 30px;border-radius:999px;white-space:nowrap;font-size:16px;padding:18px 26px">Book a free switching call</a>
     </div>
   </div>
-  <div data-home="clients" style="border-radius:2px;margin:0 clamp(8px,2vw,24px) 24px;background:#1f3d34;color:var(--on-accent);padding:clamp(52px,6vw,72px) clamp(20px,4.6vw,44px)">
-    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:clamp(28px,3vw,40px);flex-wrap:wrap">
-      <h2 style="margin:0;font:600 clamp(30px,3.6vw,42px)/1.1 var(--font-heading);letter-spacing:-.015em;color:#1b1f1c;text-wrap:balance;color:var(--on-accent)">What that looks like in practice.</h2>
-      <span style="font:600 14px/1 var(--font-body);color:var(--on-accent);text-decoration:none">Rated 5.0 on Google</span>
-    </div>
-    <div data-cases="" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.6vw,32px)">
-        <article style="border:1px solid rgba(252,252,250,.28);border-radius:2px;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:18px">
-          <h3 style="margin:0;font:600 clamp(23px,2.2vw,27px)/1.2 var(--font-heading);letter-spacing:-.01em;color:var(--on-accent)">A group of e-commerce companies</h3>
-          <div><div style="font:600 13px/1.3 var(--font-body);color:#cfe0d5;margin-bottom:4px">The problem</div><p style="margin:0;font:400 16px/1.6 var(--font-body);color:rgba(252,252,250,.88);text-wrap:pretty">Their previous accountant was hard to reach. When they did get in touch, it was usually to put the price up. The service felt off the shelf, work was done without asking first, and extra work they had never agreed to appeared on the invoice.</p></div>
-          <div><div style="font:600 13px/1.3 var(--font-body);color:#cfe0d5;margin-bottom:4px">What we did</div><p style="margin:0;font:400 16px/1.6 var(--font-body);color:rgba(252,252,250,.88);text-wrap:pretty">Took the group on, built a package around how the businesses actually run, and put a clear written agreement in place covering what's included, what isn't, and how anything new is agreed and priced before it starts.</p></div>
-          <div><div style="font:600 13px/1.3 var(--font-body);color:#cfe0d5;margin-bottom:4px">The result</div><p style="margin:0;font:400 16px/1.6 var(--font-body);color:rgba(252,252,250,.88);text-wrap:pretty">Regular contact, no surprise invoices, and a group that has stayed with us because they know what they're getting and what it costs.</p></div>
-          
-        </article>
-        <article style="border:1px solid rgba(252,252,250,.28);border-radius:2px;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:18px">
-          <h3 style="margin:0;font:600 clamp(23px,2.2vw,27px)/1.2 var(--font-heading);letter-spacing:-.01em;color:var(--on-accent)">Three companies, one deadline</h3>
-          <div><div style="font:600 13px/1.3 var(--font-body);color:#cfe0d5;margin-bottom:4px">The problem</div><p style="margin:0;font:400 16px/1.6 var(--font-body);color:rgba(252,252,250,.88);text-wrap:pretty">A group of three companies came to us close to their filing deadlines, with year-end figures that needed considerable checking and adjustment.</p></div>
-          <div><div style="font:600 13px/1.3 var(--font-body);color:#cfe0d5;margin-bottom:4px">What we did</div><p style="margin:0;font:400 16px/1.6 var(--font-body);color:rgba(252,252,250,.88);text-wrap:pretty">Worked through the records for all three, made the corrections, and prepared and filed the financial statements and CT600 returns for each.</p></div>
-          <div><div style="font:600 13px/1.3 var(--font-body);color:#cfe0d5;margin-bottom:4px">The result</div><p style="margin:0;font:400 16px/1.6 var(--font-body);color:rgba(252,252,250,.88);text-wrap:pretty">All three companies filed correctly, with support the directors could rely on through a high-pressure few weeks.</p></div>
-          <figure style="margin:auto 0 0;padding-top:18px;border-top:1px solid rgba(252,252,250,.28)"><blockquote style="margin:0;font:italic 500 21px/1.45 var(--font-heading);color:var(--on-accent);text-wrap:pretty">"We are very grateful for your prompt, patient and thorough support throughout the process."</blockquote><figcaption style="margin-top:8px;font:400 14.5px/1.4 var(--font-body);color:rgba(252,252,250,.72)">Director, group of three companies</figcaption></figure>
-        </article>
-    </div>
-    <div data-review="" style="margin-top:clamp(28px,3vw,40px);border-top:1px solid rgba(252,252,250,.28);padding-top:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end">
-      <figure aria-live="polite" style="margin:0;display:flex;flex-direction:column;gap:12px;max-width:760px">
-        <div aria-hidden="true" style="font:400 12px/1 var(--font-body);color:#cfe0d5">{{ review.stars }}</div>
-        <blockquote style="margin:0;font:400 17px/1.6 var(--font-body);color:rgba(252,252,250,.9);text-wrap:pretty">{{ review.quote }}</blockquote>
-        <figcaption style="font:400 14.5px/1.4 var(--font-body);color:rgba(252,252,250,.72)"><span style="font:600 18px/1.3 var(--font-heading);color:var(--on-accent)">{{ review.name }}</span> · {{ review.org }}</figcaption>
-      </figure>
-      <div style="display:flex;align-items:center;gap:10px">
-        <button type="button" aria-label="Previous review" sc-camel-on-click="{{ reviewPrev }}" style="border:1px solid rgba(252,252,250,.45);background:transparent;color:var(--on-accent);width:44px;height:44px;border-radius:2px;font:500 18px/1 var(--font-body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center" style-hover="border-color:var(--on-accent);background:rgba(252,252,250,.08)">←</button>
-        <span style="font:400 14px/1 var(--font-body);color:rgba(252,252,250,.72);min-width:44px;text-align:center">{{ reviewCount }}</span>
-        <button type="button" aria-label="Next review" sc-camel-on-click="{{ reviewNext }}" style="border:1px solid rgba(252,252,250,.45);background:transparent;color:var(--on-accent);width:44px;height:44px;border-radius:2px;font:500 18px/1 var(--font-body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center" style-hover="border-color:var(--on-accent);background:rgba(252,252,250,.08)">→</button>
+
+  <div data-dk="">
+    <div style="padding:clamp(64px,8vw,120px) clamp(20px,4.6vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(36px,5vw,72px);align-items:start">
+      <div data-rv="" style="display:flex;flex-direction:column;gap:22px">
+        <h2 style="margin:0;font:500 clamp(34px,4.8vw,62px)/1.06 var(--font-heading);letter-spacing:-.015em;text-wrap:balance">Everything a limited company needs, for <span style="font-style:italic;color:var(--a)">one monthly fee.</span></h2>
+        <p style="margin:0;font:400 clamp(17px,1.5vw,20px)/1.6 var(--font-body);color:var(--t2);text-wrap:pretty;max-width:30em">Pick what fits now and change it as the business grows. Every price is published.</p>
+        <p style="margin:0;font:400 15.5px/1.6 var(--font-body);color:var(--m);max-width:34em;text-wrap:pretty">The core fee covers annual accounts, CT600, Companies House filing, a pre-year-end tax review and a walkthrough call.</p>
+      </div>
+      <div data-rv="" style="background:var(--s);border:1px solid var(--l);border-radius:26px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--r);border:1px solid var(--a);border-radius:16px;padding:18px 20px">
+          <div><div style="font:600 18px/1.3 var(--font-body)">Company accounts and corporation tax</div><div style="font:400 14px/1.4 var(--font-body);color:var(--m)">Always included</div></div>
+          <div style="font:600 24px/1 var(--font-body);white-space:nowrap">{{ hbCore }}</div>
+        </div>
+        <sc-for list="{{ hbItems }}" as="x" hint-placeholder-count="4">
+          <button type="button" data-lift="" aria-pressed="{{ x.on }}" sc-camel-on-click="{{ x.toggle }}" style="display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;cursor:pointer;background:{{ x.bg }};border:1px solid {{ x.line }};border-radius:16px;padding:18px 20px;color:var(--t);min-height:44px">
+            <span><span style="display:block;font:600 18px/1.3 var(--font-body)">{{ x.label }}</span><span style="display:block;font:400 14px/1.4 var(--font-body);color:var(--m)">{{ x.note }}</span></span>
+            <span style="font:600 14px/1 var(--font-body);color:{{ x.ink }};border:1px solid {{ x.ink }};border-radius:999px;padding:9px 14px;white-space:nowrap">{{ x.mark }}</span>
+          </button>
+        </sc-for>
+        <div aria-live="polite" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:14px 4px 4px">
+          <div style="font:500 15px/1.4 var(--font-body);color:var(--m)">Your fixed monthly fee<br>{{ hbNote }}</div>
+          <div style="font:600 clamp(52px,5.6vw,72px)/1 var(--font-body);color:var(--a)">{{ hbTotal }}</div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a data-nav="" data-btn="" href="/contact/" sc-camel-on-click="{{ goContact }}" style="background:var(--a);color:var(--oa);border:1px solid var(--a);text-decoration:none;font:600 17px/1 var(--font-body);padding:20px 30px;border-radius:999px;white-space:nowrap;flex:1 1 180px;text-align:center;font-size:16px;padding:18px 24px">Book a free call</a>
+          <a data-nav="" data-btn="" href="/packages/" sc-camel-on-click="{{ goPackage }}" style="background:transparent;color:var(--t);border:1px solid var(--l2);text-decoration:none;font:600 17px/1 var(--font-body);padding:20px 30px;border-radius:999px;white-space:nowrap;flex:1 1 180px;text-align:center;font-size:16px;padding:18px 24px">Build the full package</a>
+        </div>
       </div>
     </div>
   </div>
 
-  <div data-stack="" style="background:var(--bg-alt);padding:70px clamp(20px,4.6vw,44px);display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;border-bottom:1px solid var(--border)">
-    <div>
-      <h2 style="margin:0 0 12px;font:600 clamp(27px,4.2vw,38px)/1.15 var(--font-heading);letter-spacing:-.015em">Questions,<br>answered plainly</h2>
-      <p style="margin:0;font:400 15px/1.6 var(--font-body);color:rgba(27,31,28,.74)">Anything not here, just ask. We don't charge for questions.</p>
+  <div style="padding:clamp(64px,8vw,120px) clamp(20px,4.6vw,48px)">
+    <div data-rv="" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px">
+      <h2 style="margin:0;font:500 clamp(34px,4.8vw,62px)/1.06 var(--font-heading);letter-spacing:-.015em;text-wrap:balance">What that looks like <span style="font-style:italic;color:var(--a)">in practice.</span></h2>
+      <span style="font:600 15px/1 var(--font-body);color:var(--t);border:1px solid var(--l2);border-radius:999px;padding:12px 18px;white-space:nowrap;text-decoration:none">Rated 5.0 on Google</span>
     </div>
-    <div style="display:flex;flex-direction:column">
-      <sc-for list="{{ faq }}" as="f" hint-placeholder-count="5">
-        <div style="border-top:1px solid var(--border)">
-          <button sc-camel-on-click="{{ f.toggle }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:transparent;border:0;padding:20px 2px;text-align:left;color:#1b1f1c;font:600 21px/1.3 var(--font-heading);letter-spacing:-.015em" style-hover="color:#1f3d34">
-            {{ f.q }}
-            <span style="font:400 18px/1 ui-monospace,monospace;color:#44705c">{{ f.sign }}</span>
-          </button>
+    <div style="margin-top:clamp(32px,4vw,52px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px">
+      <article data-rv="" data-lift="" style="background:var(--s);border:1px solid var(--l);border-radius:22px;padding:clamp(24px,2.8vw,36px);display:flex;flex-direction:column;gap:18px">
+        <h3 style="margin:0;font:600 27px/1.15 var(--font-heading);letter-spacing:-.01em">A group of e-commerce companies</h3>
+        <div><div style="font:600 13px/1.3 var(--font-body);color:var(--a);margin-bottom:4px">The problem</div><p style="margin:0;font:400 16px/1.6 var(--font-body);color:var(--t2);text-wrap:pretty">Their previous accountant was hard to reach. When they did get in touch, it was usually to put the price up. The service felt off the shelf, work was done without asking first, and extra work they had never agreed to appeared on the invoice.</p></div>
+        <div><div style="font:600 13px/1.3 var(--font-body);color:var(--a);margin-bottom:4px">What we did</div><p style="margin:0;font:400 16px/1.6 var(--font-body);color:var(--t2);text-wrap:pretty">Took the group on, built a package around how the businesses actually run, and put a clear written agreement in place covering what's included, what isn't, and how anything new is agreed and priced before it starts.</p></div>
+        <div><div style="font:600 13px/1.3 var(--font-body);color:var(--a);margin-bottom:4px">The result</div><p style="margin:0;font:400 16px/1.6 var(--font-body);color:var(--t2);text-wrap:pretty">Regular contact, no surprise invoices, and a group that has stayed with us because they know what they're getting and what it costs.</p></div>
+        
+      </article>
+      <article data-rv="" data-lift="" style="background:var(--s);border:1px solid var(--l);border-radius:22px;padding:clamp(24px,2.8vw,36px);display:flex;flex-direction:column;gap:18px">
+        <h3 style="margin:0;font:600 27px/1.15 var(--font-heading);letter-spacing:-.01em">Three companies, one deadline</h3>
+        <div><div style="font:600 13px/1.3 var(--font-body);color:var(--a);margin-bottom:4px">The problem</div><p style="margin:0;font:400 16px/1.6 var(--font-body);color:var(--t2);text-wrap:pretty">A group of three companies came to us close to their filing deadlines, with year-end figures that needed considerable checking and adjustment.</p></div>
+        <div><div style="font:600 13px/1.3 var(--font-body);color:var(--a);margin-bottom:4px">What we did</div><p style="margin:0;font:400 16px/1.6 var(--font-body);color:var(--t2);text-wrap:pretty">Worked through the records for all three, made the corrections, and prepared and filed the financial statements and CT600 returns for each.</p></div>
+        <div><div style="font:600 13px/1.3 var(--font-body);color:var(--a);margin-bottom:4px">The result</div><p style="margin:0;font:400 16px/1.6 var(--font-body);color:var(--t2);text-wrap:pretty">All three companies filed correctly, with support the directors could rely on through a high-pressure few weeks.</p></div>
+        <blockquote style="margin:auto 0 0;padding-top:18px;border-top:1px solid var(--l);font:500 19px/1.5 var(--font-body);color:var(--t)">"We are very grateful for your prompt, patient and thorough support throughout the process."<span style="display:block;margin-top:8px;font:400 14.5px/1.4 var(--font-body);color:var(--m)">Director, group of three companies</span></blockquote>
+      </article>
+    </div>
+    <div data-rv="" style="margin-top:24px;background:var(--r);border-radius:22px;padding:clamp(24px,2.8vw,36px);display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between">
+      <figure aria-live="polite" style="margin:0;flex:999 1 400px;display:flex;flex-direction:column;gap:12px;max-width:52em">
+        <blockquote style="margin:0;font:400 clamp(17px,1.5vw,20px)/1.6 var(--font-body);color:var(--t);text-wrap:pretty">{{ review.quote }}</blockquote>
+        <figcaption style="font:400 15px/1.4 var(--font-body);color:var(--m)"><span style="font-weight:600;color:var(--a)">{{ review.name }}</span> · {{ review.org }} · Google review</figcaption>
+      </figure>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button type="button" data-btn="" aria-label="Previous review" sc-camel-on-click="{{ reviewPrev }}" style="width:48px;height:48px;border-radius:50%;border:1px solid var(--l2);background:transparent;color:var(--t);font:500 18px/1 var(--font-body);cursor:pointer">←</button>
+        <span style="font:500 14px/1 var(--font-body);color:var(--m);min-width:44px;text-align:center">{{ reviewCount }}</span>
+        <button type="button" data-btn="" aria-label="Next review" sc-camel-on-click="{{ reviewNext }}" style="width:48px;height:48px;border-radius:50%;border:1px solid var(--l2);background:transparent;color:var(--t);font:500 18px/1 var(--font-body);cursor:pointer">→</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:0 clamp(20px,4.6vw,48px) clamp(64px,8vw,120px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(28px,5vw,64px);align-items:start">
+    <div data-rv="">
+      <h2 style="margin:0;font:500 clamp(34px,4.8vw,62px)/1.06 var(--font-heading);letter-spacing:-.015em;text-wrap:balance">Questions, answered <span style="font-style:italic;color:var(--a)">plainly.</span></h2>
+      <p style="margin:16px 0 0;font:400 15.5px/1.6 var(--font-body);color:var(--m)">Anything not here, just ask. We don't charge for questions.</p>
+    </div>
+    <div data-rv="" style="display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{ faq }}" as="f" hint-placeholder-count="3">
+        <div style="background:var(--s);border:1px solid var(--l);border-radius:22px;border-radius:18px;padding:4px 22px">
+          <button type="button" aria-expanded="{{ f.open }}" sc-camel-on-click="{{ f.toggle }}" style="width:100%;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:transparent;border:0;padding:14px 0;text-align:left;cursor:pointer;color:var(--t);font:600 18px/1.35 var(--font-body)">{{ f.q }}<span aria-hidden="true" style="font:500 24px/1 var(--font-body);color:var(--a)">{{ f.sign }}</span></button>
           <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
-            <p style="margin:0;padding:0 56px 22px 2px;font:400 15px/1.65 var(--font-body);color:rgba(27,31,28,.8);text-wrap:pretty">{{ f.a }}</p>
+            <p style="margin:0;padding:0 0 20px;font:400 16px/1.65 var(--font-body);color:var(--t2);text-wrap:pretty">{{ f.a }}</p>
           </sc-if>
         </div>
       </sc-for>
-      <div style="border-top:1px solid var(--border)"></div>
     </div>
   </div>
+
 </div>
 </sc-if>
 
@@ -2727,14 +2761,14 @@ details > summary{list-style:none} details > summary::-webkit-details-marker{dis
 <!-- ══ SHARED CTA + FOOTER ══ -->
 <sc-if value="{{ showCta }}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
-<div style="padding:60px clamp(20px,4.6vw,44px);display:flex;align-items:center;justify-content:space-between;gap:36px;flex-wrap:wrap">
-  <div>
-    <h2 style="margin:0 0 8px;font:600 clamp(26px,4vw,36px)/1.15 var(--font-heading);letter-spacing:-.015em">Ready for an accountant who keeps in touch?</h2>
-    <p style="margin:0;font:400 15px/1.6 var(--font-body);color:rgba(27,31,28,.74)">A free 20-minute call. No obligation, no pitch, and a fixed fee in writing if you'd like to go ahead.</p>
-  </div>
-  <div style="display:flex;gap:12px;flex-wrap:wrap">
-    <a data-nav="" href="/contact/" sc-camel-on-click="{{ goContact }}" style="border:1px solid #1f3d34;background:#1f3d34;color:var(--on-accent);padding:16px 30px;font:600 15.5px/1 var(--font-body);border-radius:2px;white-space:nowrap" style-hover="background:#142b24;border-color:#142b24">Book a free call</a>
-    <a href="https://wa.me/447387835746" target="_blank" rel="noopener" style="border:1.5px solid #1b1f1c;background:transparent;color:#1b1f1c;padding:16px 30px;font:600 15.5px/1 var(--font-body);border-radius:2px;white-space:nowrap;text-decoration:none;display:inline-block" style-hover="background:rgba(47,85,70,.14);border-color:#44705c">WhatsApp Louis</a>
+<div style="padding:0 clamp(8px,2vw,24px) clamp(24px,3vw,40px)">
+  <div data-rv="" style="box-sizing:border-box;background:#1f3d34;color:#FCFCFA;border-radius:32px;padding:clamp(44px,6vw,88px) clamp(24px,5vw,64px);display:flex;flex-direction:column;gap:26px;align-items:flex-start">
+    <h2 style="margin:0;font:500 clamp(38px,5.6vw,76px)/1.04 var(--font-heading);letter-spacing:-.015em;text-wrap:balance;max-width:13em">Ready for an accountant who keeps in touch?</h2>
+    <p style="margin:0;font:400 clamp(17px,1.5vw,20px)/1.55 var(--font-body);color:#D5E0DA;max-width:34em">A free 20-minute call. No obligation, no pitch, and a fixed fee in writing if you'd like to go ahead.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a data-nav="" data-btn="" href="/contact/" sc-camel-on-click="{{ goContact }}" style="background:#FCFCFA;color:#142b24;border:1px solid #FCFCFA;text-decoration:none;font:600 17px/1 var(--font-body);padding:20px 30px;border-radius:999px;white-space:nowrap">Book a free call</a>
+      <a data-btn="" href="https://wa.me/447387835746" target="_blank" rel="noopener" style="background:transparent;color:#FCFCFA;border:1px solid rgba(255,255,255,.6);display:inline-block;text-decoration:none;font:600 17px/1 var(--font-body);padding:20px 30px;border-radius:999px;white-space:nowrap">WhatsApp Louis</a>
+    </div>
   </div>
 </div>
 </sc-if>
@@ -2798,7 +2832,7 @@ details > summary{list-style:none} details > summary::-webkit-details-marker{dis
 
 </script>
 <script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1180},&quot;previewDate&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;live&quot;,&quot;options&quot;:[&quot;live&quot;,&quot;2026-11-10&quot;,&quot;2026-11-30&quot;,&quot;2026-12-15&quot;,&quot;2027-01-10&quot;,&quot;2027-01-25&quot;,&quot;2027-02-05&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Self Assessment campaign&quot;}}">
-const __ROUTES = [{"key":"home","path":"/","title":"Accountant for Limited Companies in Fleet, Hampshire | Bromage & Co","description":"Accounts, corporation tax and advice for owner-managed limited companies, from a Chartered Management Accountant in Fleet. Fixed monthly fees from £75, replies within one working day, and switching handled for you."},{"key":"services","path":"/services/","title":"Accounting & Tax Services for Small Businesses | Bromage & Co","description":"Year-end accounts, corporation tax, self assessment, VAT, bookkeeping, payroll and management accounts. Buy one service or bundle them into one fixed monthly fee."},{"key":"companyAccounts","path":"/services/company-accounts/","title":"Limited Company Accounts & Corporation Tax | Bromage & Co, Fleet","description":"Year-end accounts, CT600 and Companies House filing for limited companies, from £75 a month. Prepared early enough to act on, by a Chartered Management Accountant in Fleet, Hampshire."},{"key":"selfAssessment","path":"/services/self-assessment/","title":"Self Assessment Tax Returns from £180 a Year | Bromage & Co, Fleet","description":"Self assessment tax returns for sole traders, landlords and company directors, done in the autumn rather than January. From £180 a year, by a Chartered Management Accountant in Fleet, Hampshire."},{"key":"managementAccounts","path":"/services/management-accounts/","title":"Management Accounts for Small Businesses | Bromage & Co","description":"Monthly or quarterly management accounts from £200 a month: P&L against budget, cashflow forecast, margins, KPIs and a review call. From a CIMA Chartered Management Accountant."},{"key":"finance","path":"/outsourced-finance/","title":"Outsourced Finance & Part-Time FD Support | Bromage & Co","description":"Bookkeeping, payroll, monthly management accounts and finance director support for growing businesses, for a fixed monthly fee. Available from August 2027."},{"key":"advisory","path":"/advisory/","title":"Business Advisory: Valuations, Sale Readiness & Due Diligence | Bromage & Co","description":"Buying, selling or valuing a business? Valuations, exit readiness, due diligence and deal modelling from a Chartered Management Accountant, scoped as projects with the fee fixed first."},{"key":"package","path":"/packages/","title":"Accounting Package Prices: Build Your Quote Online | Bromage & Co","description":"Build your accounting package and see the fixed monthly price instantly. Published prices for limited companies, sole traders, partnerships and personal tax. No call needed."},{"key":"mtd","path":"/making-tax-digital/","title":"Making Tax Digital for Income Tax: What You Need to Do | Bromage & Co","description":"Making Tax Digital for Income Tax starts April 2026 for sole traders and landlords over £50,000, then £30,000 from April 2027. What changes, and how Bromage & Co can handle the quarterly updates for you."},{"key":"about","path":"/about/","title":"About Bromage & Co: Louis Bromage and the team | Fleet, Hampshire","description":"A principal-led practice in Fleet, Hampshire. Meet Louis Bromage ACMA CGMA, Chartered Management Accountant, and the small team behind Bromage & Co."},{"key":"contact","path":"/contact/","title":"Contact Bromage & Co Accounting | Fleet, Hampshire","description":"Talk to Louis about your accounts, tax or finance. Call 07387 835 746, email enquiries@bromageco.com or send a message. Questions are always free."},{"key":"legal","path":"/legal/","title":"Legal Information & Privacy Notice | Bromage & Co Accounting","description":"Company details, professional regulation and the privacy notice for Bromage & Co Accounting Ltd, company number 17052920."},{"key":"taxReturn","path":"/tax-return/","title":"Self Assessment tax return from £180 | Bromage & Co","description":"Your Self Assessment 2025/26 tax return prepared by our team, checked and filed by Louis Bromage ACMA CGMA, Chartered Management Accountant in Fleet. £180 if you book by 30 November, normally £300. Fixed fee, no VAT."},{"key":"saThanks","path":"/tax-return/thank-you/","title":"Booking confirmed | Bromage & Co","description":"Thank you, your Self Assessment booking with Bromage & Co is confirmed."},{"key":"insights","path":"/insights/"},{"key":"insight","path":"/insights/__post__/"}];
+const __ROUTES = [{"key":"home","path":"/","title":"Accountant for Limited Companies in Fleet, Hampshire | Bromage & Co","description":"Accounts, corporation tax and advice for owner-managed limited companies, from a Chartered Management Accountant in Fleet. Fixed monthly fees from £75, replies within one working day, and switching handled for you."},{"key":"services","path":"/services/","title":"Accounting & Tax Services for Small Businesses | Bromage & Co","description":"Year-end accounts, corporation tax, self assessment, VAT, bookkeeping, payroll and management accounts. Buy one service or bundle them into one fixed monthly fee."},{"key":"companyAccounts","path":"/services/company-accounts/","title":"Limited Company Accounts & Corporation Tax | Bromage & Co, Fleet","description":"Year-end accounts, CT600 and Companies House filing for limited companies, from £75 a month. Prepared early enough to act on, by a Chartered Management Accountant in Fleet, Hampshire."},{"key":"selfAssessment","path":"/services/self-assessment/","title":"Self Assessment Tax Returns from £180 a Year | Bromage & Co, Fleet","description":"Self assessment tax returns for sole traders, landlords and company directors, done in the autumn rather than January. From £180 a year, by a Chartered Management Accountant in Fleet, Hampshire."},{"key":"managementAccounts","path":"/services/management-accounts/","title":"Management Accounts for Small Businesses | Bromage & Co","description":"Monthly or quarterly management accounts from £200 a month: P&L against budget, cashflow forecast, margins, KPIs and a review call. From a CIMA Chartered Management Accountant."},{"key":"finance","path":"/outsourced-finance/","title":"Outsourced Finance & Part-Time FD Support | Bromage & Co","description":"Bookkeeping, payroll, monthly management accounts and finance director support for growing businesses, for a fixed monthly fee. Available from August 2027."},{"key":"advisory","path":"/advisory/","title":"Business Advisory: Valuations, Sale Readiness & Due Diligence | Bromage & Co","description":"Buying, selling or valuing a business? Valuations, exit readiness, due diligence and deal modelling from a Chartered Management Accountant, scoped as projects with the fee fixed first."},{"key":"package","path":"/packages/","title":"Accounting Package Prices: Build Your Quote Online | Bromage & Co","description":"Build your accounting package and see the fixed monthly price instantly. Published prices for limited companies, sole traders, partnerships and personal tax. No call needed."},{"key":"mtd","path":"/making-tax-digital/","title":"Making Tax Digital for Income Tax: What You Need to Do | Bromage & Co","description":"Making Tax Digital for Income Tax starts April 2026 for sole traders and landlords over £50,000, then £30,000 from April 2027. What changes, and how Bromage & Co can handle the quarterly updates for you."},{"key":"about","path":"/about/","title":"About Bromage & Co: Louis Bromage and the team | Fleet, Hampshire","description":"A principal-led practice in Fleet, Hampshire. Meet Louis Bromage ACMA CGMA, Chartered Management Accountant, and the small team behind Bromage & Co."},{"key":"contact","path":"/contact/","title":"Contact Bromage & Co Accounting | Fleet, Hampshire","description":"Talk to Louis about your accounts, tax or finance. Call 07387 835 746, email enquiries@bromageco.com or send a message. Questions are always free."},{"key":"legal","path":"/legal/","title":"Legal Information & Privacy Notice | Bromage & Co Accounting","description":"Company details, professional regulation and the privacy notice for Bromage & Co Accounting Ltd, company number 17052920."},{"key":"taxReturn","path":"/tax-return/","title":"Self Assessment tax return from £230 | Bromage & Co","description":"Your Self Assessment 2025/26 tax return prepared by our team, checked and filed by Louis Bromage ACMA CGMA, Chartered Management Accountant in Fleet. £230 if you book by 31 December, normally £300. Fixed fee, no VAT."},{"key":"saThanks","path":"/tax-return/thank-you/","title":"Booking confirmed | Bromage & Co","description":"Thank you, your Self Assessment booking with Bromage & Co is confirmed."},{"key":"insights","path":"/insights/"},{"key":"insight","path":"/insights/__post__/"}];
 const __routeFor = key => __ROUTES.find(r => r.key === key) || __ROUTES[0];
 // Insights pages are written by the server (api/insights.mjs), so they keep
 // the title and description they were served with.
@@ -3529,7 +3563,7 @@ class Component extends DCLogic {
     banner: true,
     tiers: __PRICE_ROWS, priceState: "live",
     menu: false, mobileMenu: false, finOpen: 0, topic: __topicFromLocation(),
-    saName: "", saEmail: "", saPhone: "", saIncome: {}, saPartner: "No", saContact: "Email", saSending: false, saSent: false, saError: "", saHidden: "", saPaid: false, payLater: false, payLaterSent: false, review: 0
+    saName: "", saEmail: "", saPhone: "", saIncome: {}, saPartner: "No", saContact: "Email", saSending: false, saSent: false, saError: "", saHidden: "", saPaid: false, payLater: false, payLaterSent: false, review: 0, hb: {}
   };
   howRef = React.createRef();
   saFormRef = React.createRef();
@@ -3954,6 +3988,32 @@ class Component extends DCLogic {
       goContact: () => this.go("contact"),
       isHome: p === "home",
       notHome: p !== "home",
+      ...(() => {
+        const rows = this.state.tiers || __PRICE_ROWS, sel = this.state.hb || {};
+        const core = __minPrice(rows, "ct");
+        const items = [
+          { id: "vat", label: "VAT returns", cat: "vat" },
+          { id: "bk", label: "Bookkeeping", cat: "bk" },
+          { id: "pay", label: "Payroll" },
+          { id: "ma", label: "Management accounts", cat: "ma" }
+        ].map(x => {
+          const n = x.cat ? __minPrice(rows, x.cat) : PAYROLL_BASE + PAYROLL_PER_EMPLOYEE;
+          const on = !!sel[x.id];
+          return {
+            id: x.id, label: x.label, n: n || 0, on,
+            note: x.cat ? (n == null ? "" : "From " + saMoney(n) + " a month") : saMoney(PAYROLL_BASE) + " + " + saMoney(PAYROLL_PER_EMPLOYEE) + " per employee a month",
+            bg: on ? "var(--r)" : "transparent", line: on ? "var(--a)" : "var(--l)", ink: on ? "var(--a)" : "var(--t2)", mark: on ? "Added" : "Add",
+            toggle: () => this.setState(s => ({ hb: { ...(s.hb || {}), [x.id]: !(s.hb || {})[x.id] } }))
+          };
+        });
+        const total = (core || 0) + items.reduce((t, x) => t + (x.on ? x.n : 0), 0);
+        return {
+          hbCore: core == null ? "" : saMoney(core),
+          hbItems: items,
+          hbTotal: saMoney(total),
+          hbNote: sel.pay ? "Payroll shown for one person" : "Add what you need"
+        };
+      })(),
       homeCorePrice: (() => { const n = __minPrice(this.state.tiers || __PRICE_ROWS, "ct"); return n == null ? "A fixed monthly fee" : "From " + saMoney(n) + " a month"; })(),
       homeAddons: [
         { label: "VAT returns", cat: "vat" },

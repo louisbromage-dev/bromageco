@@ -27,6 +27,13 @@ Page titles, descriptions and URLs live in the `PAGES` list at the top of `tools
 
 If the build stops with "the design has changed shape", a part of the design the build relies on was renamed or removed (for example a page was added). Add the new page to `PAGES` in `tools/build.mjs`, or ask Claude to update the build.
 
+## Home page
+
+- The home page body comes from the "Bromage & Co website redesign" design canvas, not from `design/export.html`: step 3e in `tools/build.mjs` replaces the export's home page with it. Edit the wording and layout there.
+- Brand green bands (`[data-dk]`) run to the edges of the window; everything else sits in the page column. Sections marked `data-rv` rise in as they scroll into view (browsers without scroll-driven animations show them as normal), and all motion stops for visitors who ask for reduced motion.
+- The price builder reads `builder_packages` like the rest of the site (the cheapest price in each category); payroll uses the design's own rates.
+- The campaign card uses the same values as before, so it still switches tier by date.
+
 ## Typography
 
 - Two CSS variables, set in every page's head: `--font-heading` (EB Garamond) and `--font-body` (Hanken Grotesk). To swap a font, change `FONTS` in the typography step of `tools/build.mjs` and rebuild.
