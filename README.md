@@ -88,6 +88,12 @@ Still typed into the design (not in Supabase yet): payroll (£40 base + £7 per 
 - **The page frame** (header, footer, banners) comes from the design: the build renders it with placeholders into `api/_insights/site.mjs`, and `api/_insights/render.mjs` fills in the content, title, description, Open Graph tags and structured data. Rebuild after a design change so Insights keeps the same header and footer as the rest of the site.
 - There must be no `insights/` folder or `sitemap.xml` file in the repository: Vercel would serve a file instead of the function.
 
+## Forms
+
+- Every form (Contact, the package builder, and "Continue without paying" on the tax return page) posts to Formspree, which sends the email and filters spam.
+- Each one also sends the same payload to Insight, the practice app, at `insightEnquiriesUrl` in `config/site.json` (step 3b3a in `tools/build.mjs`). It is sent with `keepalive`, never waited for, and its errors are ignored, so a problem with Insight cannot stop an enquiry reaching Formspree.
+- That also means a wrong address fails silently. If the app moves, change `insightEnquiriesUrl`, rebuild and send a test enquiry.
+
 ## Google tag and cookies
 
 - **Tag ID:** `googleTagId` in `config/site.json` (currently `G-SCL14250DK`), and nowhere else.

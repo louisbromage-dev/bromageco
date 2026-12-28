@@ -1,7 +1,8 @@
 {
-  "_note": "Site-wide settings. googleTagId is the Google Analytics tag; googleAdsTagId is the Google tag created by the Google Ads account (loaded alongside it, under the same consent). Both are public IDs, not secrets.",
+  "_note": "Site-wide settings. googleTagId is the Google Analytics tag; googleAdsTagId is the Google tag created by the Google Ads account (loaded alongside it, under the same consent). Both are public IDs, not secrets. insightEnquiriesUrl is the practice app's public address for enquiries: every form sends a copy there as well as to Formspree. A wrong address fails silently, so check it if the app ever moves.",
   "googleTagId": "G-SCL14250DK",
   "googleAdsTagId": "GTM-GDST6SV3",
+  "insightEnquiriesUrl": "https://insight.fileoco.com/api/enquiries",
   "googleReviews": {
     "count": null,
     "profileUrl": ""

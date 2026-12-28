@@ -1275,6 +1275,36 @@ markup = replaceOnce(markup, `@media (min-width:901px) and (max-width:1080px){ [
 [data-navlink]:not([aria-current]):hover{color:#1f3d34 !important;text-decoration-color:var(--border-strong) !important}
 [data-navcaret]:hover,[data-navphone]:hover{color:#1f3d34 !important}`, "the header hover styles");
 
+// ── 3b3a. Enquiries also go to Insight ───────────────────────────────────
+// Every form posts to Formspree, which sends the email and filters spam.
+// Each one now also hands the same payload to Insight, the practice app, so
+// the enquiry is there to act on. The forms have no action attribute: the
+// design sends them with fetch(FORM_ENDPOINT, …), so that is where the copy
+// is sent, just before Formspree's own request.
+//   - keepalive lets the copy finish if the visitor leaves the page or is
+//     sent on to Stripe.
+//   - It is never awaited and its errors are swallowed on purpose: if
+//     Insight is down, Formspree must still get the enquiry as before.
+{
+  const url = SITE_CFG.insightEnquiriesUrl;
+  if (!/^https:\/\/[a-z0-9.-]+\/api\/enquiries$/.test(url || "")) fail("config/site.json needs an insightEnquiriesUrl such as https://insight.fileoco.com/api/enquiries.");
+  logic = `function __toInsight(body) {
+  try {
+    fetch(${JSON.stringify(url)}, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      keepalive: true
+    }).catch(() => {});
+  } catch (e) {}
+}
+` + logic;
+  const call = "const res = await fetch(FORM_ENDPOINT, {";
+  const sends = logic.split(call).length - 1;
+  if (sends !== 3 || logic.split("fetch(FORM_ENDPOINT").length - 1 !== 3) fail(`expected 3 form submissions to copy to Insight, found ${sends}.`);
+  logic = logic.split(call).join(`__toInsight(body);\n      ${call}`);
+}
+
 // ── 3b4. Copy: a small team, led by Louis ────────────────────────────────
 // Louis is the principal and the person clients can always reach, but he
 // works with a bookkeeper and a junior accountant. They are not employees,
